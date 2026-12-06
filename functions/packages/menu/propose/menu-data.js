@@ -1,7 +1,7 @@
 const { createHash } = require('node:crypto');
 
 const categories = {
-  pizzeria: ['Pizza', 'Paste', 'Salate', 'Deserturi', 'Băuturi'],
+  pizzeria: ['Pizza', 'Burgeri', 'Paste', 'Salate', 'Deserturi', 'Băuturi'],
   restaurant: ['Feluri principale', 'Ciorbe', 'Garnituri', 'Deserturi', 'Băuturi'],
   daily: [],
 };
@@ -63,8 +63,10 @@ function validateProposal(input, current) {
     seen.add(raw.id);
     remaining.delete(raw.id);
     const name = text(raw.name, 'Denumirea', 160);
-    requireValue(Number.isFinite(raw.price) && raw.price >= 0 && raw.price <= 100_000
-      && Math.abs(raw.price * 100 - Math.round(raw.price * 100)) < .000001, 'Verifică prețurile. Folosește cel mult două zecimale.');
+    const pizzeria = raw.section === 'pizzeria';
+    const pricePending = pizzeria && raw.price === null;
+    requireValue(pricePending || (Number.isFinite(raw.price) && raw.price >= 0 && raw.price <= 100_000
+      && Math.abs(raw.price * 100 - Math.round(raw.price * 100)) < .000001), 'Verifică prețurile. Folosește cel mult două zecimale.');
 
     if (raw.section === 'daily') {
       requireValue(Number.isInteger(raw.servings) && raw.servings > 0 && raw.servings <= 100, 'Verifică numărul de porții.');
@@ -83,10 +85,11 @@ function validateProposal(input, current) {
     const item = {
       id: raw.id, section: raw.section, name, price: raw.price,
       description: text(raw.description, 'Descrierea', 420, true),
-      weight: weight(raw.weight), category: raw.category, active: raw.active,
+      weight: pizzeria && raw.weight == null ? null : weight(raw.weight), category: raw.category, active: raw.active,
     };
+    if (pizzeria && raw.volume != null) item.volume = weight(raw.volume);
     if (before?.note) item.note = before.note;
-    if (raw.section === 'restaurant' && raw.photo) {
+    if (raw.photo) {
       item.photo = before?.photo === raw.photo && /^[a-z0-9-]+\.webp$/.test(raw.photo) ? before.photo : photoFile(raw.photo, photos);
       if (before?.label) item.label = before.label;
     }

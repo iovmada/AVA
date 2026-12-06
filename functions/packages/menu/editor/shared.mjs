@@ -136,12 +136,14 @@ export function escapeHtml(value) {
   })[character]);
 }
 
-function menuItem({ name, price, description, weight, note }) {
-  const detail = note ? `${weight} g · ${note}` : `${weight} g`;
+function menuItem({ name, price, description, weight, volume, note }) {
+  const portion = [weight && `${weight} g`, volume && `${volume} ml`].filter(Boolean).join(' / ');
+  const detail = [portion, note].filter(Boolean).join(' · ');
+  const formattedPrice = price?.toLocaleString('ro-RO', { minimumFractionDigits: Number.isInteger(price) ? 0 : 2 });
   return `<div class="dish-copy">
-    <div class="dish-title"><h3>${escapeHtml(name)}</h3><p class="dish-price">${price.toLocaleString('ro-RO')} <small>lei</small></p></div>
-    <p class="dish-description">${escapeHtml(description)}</p>
-    <p class="dish-detail">${escapeHtml(detail)}</p>
+    <div class="dish-title"><h3>${escapeHtml(name)}</h3>${price == null ? '' : `<p class="dish-price">${formattedPrice} <small>lei</small></p>`}</div>
+    ${description ? `<p class="dish-description">${escapeHtml(description)}</p>` : ''}
+    ${detail ? `<p class="dish-detail">${escapeHtml(detail)}</p>` : ''}
   </div>`;
 }
 

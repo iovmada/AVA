@@ -36,7 +36,7 @@ const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
 })[char]);
 const normalized = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const numberFormat = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 });
-const amount = (value, unit) => `${numberFormat.format(value)} ${unit}`;
+const amount = (value, unit) => value == null ? '—' : `${numberFormat.format(value)} ${unit}`;
 
 function changedItems() {
   const previous = new Map(menu.map((item) => [item.id, item]));
@@ -55,15 +55,17 @@ function updateStatus() {
 
 function numberInput(item, field, unit, label) {
   const price = field === 'price';
+  const optional = item.section === 'pizzeria';
   return `<label class="number-field">
-    <input type="number" inputmode="${price ? 'decimal' : 'numeric'}" min="${price ? '0' : '1'}" step="${price ? '0.01' : '1'}" data-field="${field}" value="${safe(item[field])}" aria-label="${label} pentru ${safe(item.name)}" required>
+    <input type="number" inputmode="${price ? 'decimal' : 'numeric'}" min="${price ? '0' : '1'}" step="${price ? '0.01' : '1'}" data-field="${field}" value="${safe(item[field])}" aria-label="${label} pentru ${safe(item.name)}"${optional ? '' : ' required'}>
     <span aria-hidden="true">${unit}</span>
   </label>`;
 }
 
 function itemRow(item) {
   const daily = item.section === 'daily';
-  const subtitle = daily ? item.courses.map(([name]) => name).join(' · ') : item.description;
+  const subtitle = daily ? item.courses.map(([name]) => name).join(' · ')
+    : [item.description, item.volume && amount(item.volume, 'ml')].filter(Boolean).join(' · ');
   return `<tr data-id="${safe(item.id)}">
     <td class="dish-cell">
       <div class="editor-dish">
@@ -122,29 +124,31 @@ function showSection(next) {
   renderList();
 }
 
-function field(name, label, value, type = 'text', step = '1') {
+function field(name, label, value, type = 'text', step = '1', required = true) {
   const measurement = type === 'number' ? `min="${name === 'price' ? '0' : '1'}" step="${step}" inputmode="${step === '1' ? 'numeric' : 'decimal'}"` : 'maxlength="160"';
-  return `<label>${label}<input type="${type}" name="${name}" value="${safe(value)}" ${measurement} required></label>`;
+  return `<label>${label}<input type="${type}" name="${name}" value="${safe(value)}" ${measurement}${required ? ' required' : ''}></label>`;
 }
 
 function openItem(item) {
   editedItem = item;
   editedPhoto = item?.photo;
   const daily = section === 'daily';
+  const pizzeria = section === 'pizzeria';
   const creating = !item;
   $('#item-dialog-title').textContent = creating ? sections[section].add : daily ? 'Editează varianta' : 'Editează preparatul';
   const generalInputs = `${field('name', daily ? 'Numele variantei' : 'Denumire', item?.name)}
-    ${field('price', 'Preț (lei)', item?.price, 'number', '0.01')}`;
+    ${field('price', 'Preț (lei)', item?.price, 'number', '0.01', !pizzeria)}`;
   const details = daily
     ? `${field('servings', 'Număr de porții', item?.servings ?? 1, 'number')}
        ${field('breadWeight', 'Pâine inclusă (g)', item?.breadWeight ?? 50, 'number')}
        ${courseLabels.map((label, index) => `${field(`course-${index}`, label, item?.courses[index][0])}
          ${field(`weight-${index}`, `${label} (g)`, item?.courses[index][1], 'number')}`).join('')}`
-    : `${field('weight', 'Gramaj (g)', item?.weight, 'number')}
+    : `${field('weight', 'Gramaj (g)', item?.weight, 'number', '1', !pizzeria)}
+       ${pizzeria ? field('volume', 'Volum (ml)', item?.volume, 'number', '1', false) : ''}
        <label>Categorie<select name="category">${categories[section].map((category) =>
          `<option${category === (item?.category ?? filter.value) ? ' selected' : ''}>${category}</option>`).join('')}</select></label>
        <label class="field-wide">Descriere<textarea name="description" rows="3" maxlength="420">${safe(item?.description)}</textarea></label>`;
-  $('#item-fields').innerHTML = generalInputs + details + (section === 'restaurant' ? `
+  $('#item-fields').innerHTML = generalInputs + details + (!daily ? `
     <div class="field-wide editor-photo-field">
       <img id="dish-preview" alt="Fotografia preparatului" width="112" height="78" hidden>
       <div>
@@ -202,6 +206,7 @@ function describeChange(item, before) {
   const differences = [];
   if (before.price !== item.price) differences.push(`Preț: ${amount(before.price, 'lei')} → ${amount(item.price, 'lei')}`);
   if (before.weight !== item.weight) differences.push(`Gramaj: ${amount(before.weight, 'g')} → ${amount(item.weight, 'g')}`);
+  if (before.volume !== item.volume) differences.push(`Volum: ${amount(before.volume, 'ml')} → ${amount(item.volume, 'ml')}`);
   if (before.servings !== item.servings) differences.push(`Porții: ${before.servings} → ${item.servings}`);
   if (before.name !== item.name) differences.push(`Denumire: ${before.name} → ${item.name}`);
   if (before.category !== item.category) differences.push(`Categorie: ${before.category} → ${item.category}`);
@@ -224,7 +229,7 @@ list.addEventListener('input', (event) => {
   const input = event.target;
   if (!input.matches('input[data-field]') || !input.validity.valid) return;
   const item = items.find(({ id }) => id === input.closest('tr').dataset.id);
-  item[input.dataset.field] = input.valueAsNumber;
+  item[input.dataset.field] = input.value === '' ? null : input.valueAsNumber;
   updateStatus();
 });
 
@@ -232,8 +237,8 @@ list.addEventListener('change', (event) => {
   const input = event.target;
   if (!input.matches('input[data-field]')) return;
   const item = items.find(({ id }) => id === input.closest('tr').dataset.id);
-  if (input.reportValidity()) item[input.dataset.field] = input.valueAsNumber;
-  else input.value = item[input.dataset.field];
+  if (input.reportValidity()) item[input.dataset.field] = input.value === '' ? null : input.valueAsNumber;
+  else input.value = item[input.dataset.field] ?? '';
   updateStatus();
 });
 
@@ -257,7 +262,7 @@ itemForm.addEventListener('submit', (event) => {
   if (readingPhoto) return;
   const values = new FormData(itemForm);
   const value = (name) => values.get(name).trim();
-  const numeric = (name) => Number(value(name));
+  const numeric = (name) => value(name) === '' ? null : Number(value(name));
   const name = value('name');
   if (!name) {
     itemForm.elements.name.setCustomValidity('Introdu o denumire.');
@@ -273,6 +278,11 @@ itemForm.addEventListener('submit', (event) => {
     });
   } else {
     Object.assign(item, { category: value('category'), description: value('description'), weight: numeric('weight') });
+    if (section === 'pizzeria') {
+      const volume = numeric('volume');
+      if (volume == null) delete item.volume;
+      else item.volume = volume;
+    }
     if (editedPhoto) item.photo = editedPhoto;
     else delete item.photo;
   }
