@@ -50,11 +50,17 @@
           <a class="pill pill--outline" href="#contact">Comandă la pachet<img class="icon" src="../assets/site/casa-header-arrow.svg" alt="" aria-hidden="true"></a>
         </div>
       </section>
-      <section id="meniu" class="menu-panel wrap menu-panel--wine" data-menu aria-labelledby="menu-title" style="--menu-texture: url('../assets/site/pizza-menu-texture.webp')">
+      <section id="meniu" class="menu-panel wrap menu-panel--wine menu-panel--mobile-select" data-menu aria-labelledby="menu-title" style="--menu-texture: url('../assets/site/pizza-menu-texture.webp')">
     <header class="panel-head">
       <p class="kicker">Alege. Împarte. Mai ia o felie.</p>
       <h2 id="menu-title">Ce-ți face poftă?</h2>
     </header>
+    <label class="menu-category-picker">
+      <span class="sr-only">Categorie de meniu</span>
+      <select data-menu-select>
+        <option value="0">Pizza 34 cm</option><option value="1">Pizza 48 cm</option><option value="2">Extra pizza</option><option value="3">Burgeri</option><option value="4">Paste</option><option value="5">Salate</option><option value="6">Deserturi</option><option value="7">Băuturi</option>
+      </select>
+    </label>
     <div class="menu-filters" role="group" aria-label="Categorii de meniu">
       <button type="button" data-menu-filter="0" aria-controls="menu-group-0" aria-pressed="true">Pizza 34 cm</button><button type="button" data-menu-filter="1" aria-controls="menu-group-1" aria-pressed="false">Pizza 48 cm</button><button type="button" data-menu-filter="2" aria-controls="menu-group-2" aria-pressed="false">Extra pizza</button><button type="button" data-menu-filter="3" aria-controls="menu-group-3" aria-pressed="false">Burgeri</button><button type="button" data-menu-filter="4" aria-controls="menu-group-4" aria-pressed="false">Paste</button><button type="button" data-menu-filter="5" aria-controls="menu-group-5" aria-pressed="false">Salate</button><button type="button" data-menu-filter="6" aria-controls="menu-group-6" aria-pressed="false">Deserturi</button><button type="button" data-menu-filter="7" aria-controls="menu-group-7" aria-pressed="false">Băuturi</button>
     </div>

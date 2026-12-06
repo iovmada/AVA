@@ -159,12 +159,18 @@ function menuGroup(ui, entries) {
   ${withoutPhoto.length ? `<div class="dish-grid">${withoutPhoto.map((item) => `<article class="dish">${menuItem(item)}</article>`).join('')}</div>` : ''}`;
 }
 
-export function menuPanel(ui, { title, caption, categories, items, texture, tone }) {
-  return `<section id="meniu" class="menu-panel wrap menu-panel--${tone}" data-menu aria-labelledby="menu-title" style="--menu-texture: url('${ui.asset(texture)}')">
+export function menuPanel(ui, { title, caption, categories, items, texture, tone, mobileSelect = false }) {
+  return `<section id="meniu" class="menu-panel wrap menu-panel--${tone}${mobileSelect ? ' menu-panel--mobile-select' : ''}" data-menu aria-labelledby="menu-title" style="--menu-texture: url('${ui.asset(texture)}')">
     <header class="panel-head">
       <p class="kicker">${caption}</p>
       <h2 id="menu-title">${title}</h2>
-    </header>
+    </header>${mobileSelect ? `
+    <label class="menu-category-picker">
+      <span class="sr-only">Categorie de meniu</span>
+      <select data-menu-select>
+        ${categories.map((label, index) => `<option value="${index}">${escapeHtml(label)}</option>`).join('')}
+      </select>
+    </label>` : ''}
     <div class="menu-filters" role="group" aria-label="Categorii de meniu">
       ${categories.map((label, i) => `<button type="button" data-menu-filter="${i}" aria-controls="menu-group-${i}" aria-pressed="${i === 0}">${label}</button>`).join('')}
     </div>

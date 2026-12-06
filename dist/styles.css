@@ -262,6 +262,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 .menu-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 clamp(15px, 2.8vw, 40px); border-block: 1px solid var(--light-line); margin-bottom: 26px; padding-top: 3px; }
 .menu-filters button { color: inherit; background: transparent; cursor: pointer; border: 0; border-bottom: 1px solid transparent; padding: 8px 0; font: 400 clamp(1.3rem, 2vw, 1.85rem)/1.1 var(--serif); min-height: 44px; }
 .menu-filters button:hover, .menu-filters button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.menu-category-picker { display: none; }
 .dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4.45vw, 64px); }
 .dish-grid--featured { margin-bottom: 16px; row-gap: 18px; }
 .dish { padding-block: clamp(18px, 2.55vw, 36px); border-bottom: 1px solid var(--light-line); }
@@ -454,6 +455,39 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
   .action-band--occasion .action-stack { margin-left: 0; }
   .occasion-wordmark { width: 122px; }
   .daily-panel, .menu-panel { margin-block: 25px; }
+  .menu-panel--mobile-select[data-menu-select-ready] .menu-filters { display: none; }
+  .menu-panel--mobile-select[data-menu-select-ready] .menu-category-picker {
+    position: relative;
+    display: block;
+    margin-bottom: 26px;
+    color: var(--gold);
+  }
+  .menu-category-picker select {
+    appearance: none;
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 43px 10px 16px;
+    border: 1px solid var(--light-line);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 5%);
+    color: inherit;
+    font: 400 1.65rem/1.1 var(--serif);
+    color-scheme: dark;
+    cursor: pointer;
+  }
+  .menu-category-picker::after {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+    content: "";
+  }
+  .menu-category-picker select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .daily-grid { grid-template-columns: 1fr; }
   .daily-footer { align-items: flex-start; flex-direction: column; }
   .dish-grid { grid-template-columns: 1fr; }

@@ -36,7 +36,7 @@ export function pizzaPage(menu, categories) {
       ${menuPanel(ui, {
         title: 'Ce-ți face poftă?', caption: 'Alege. Împarte. Mai ia o felie.',
         categories: categories.pizzeria, items: menu.filter(({ section, active }) => section === 'pizzeria' && active),
-        texture: 'pizza-menu-texture.webp', tone: 'wine',
+        texture: 'pizza-menu-texture.webp', tone: 'wine', mobileSelect: true,
       })}
       ${ui.relatedSection('Mai rămâi puțin.', [
         { ...stories.restaurant, label: '', title: 'Restaurantul nostru' },
