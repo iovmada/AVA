@@ -4,7 +4,7 @@ import schema from '../functions/packages/menu/propose/menu-data.js';
 const contents = readFileSync(new URL('menu.json', import.meta.url));
 export const menu = JSON.parse(contents);
 export const menuVersion = schema.hash(contents);
-export const { categories } = schema;
+export const categories = schema.categoriesForMenu(menu);
 schema.validateProposal(menu, menu);
 for (const item of menu) {
   if (item.photo) {

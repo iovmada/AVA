@@ -1,5 +1,5 @@
 const { createSign } = require('node:crypto');
-const { categories, hash, MenuError, validateProposal } = require('./menu-data.js');
+const { categoriesForMenu, hash, MenuError, validateProposal } = require('./menu-data.js');
 const { correctPassword, startSession, endSession, validSession } = require('./admin-session.js');
 
 const repository = 'iovmada/AVA';
@@ -164,7 +164,8 @@ function createHandler(send = fetch, env = process.env, readMenu = readPublished
     const snapshot = async (cookie) => {
       try {
         const contents = await readMenu(send, base);
-        return json(200, { items: JSON.parse(contents.toString()), menuVersion: hash(contents), categories }, cookie);
+        const items = JSON.parse(contents.toString());
+        return json(200, { items, menuVersion: hash(contents), categories: categoriesForMenu(items) }, cookie);
       } catch {
         return json(503, { error: 'Meniul nu poate fi încărcat momentan.' });
       }

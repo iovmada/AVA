@@ -1,10 +1,15 @@
 const { createHash } = require('node:crypto');
 
 const categories = {
-  pizzeria: ['Pizza', 'Burgeri', 'Paste', 'Salate', 'Deserturi', 'Băuturi'],
+  pizzeria: ['Pizza 34 cm', 'Pizza 48 cm', 'Extra pizza', 'Burgeri', 'Paste', 'Salate', 'Deserturi', 'Băuturi'],
   restaurant: ['Feluri principale', 'Ciorbe', 'Garnituri', 'Deserturi', 'Băuturi'],
   daily: [],
 };
+
+function categoriesForMenu(items) {
+  const legacyPizza = items.some(item => item.section === 'pizzeria' && item.category === 'Pizza' && item.active);
+  return legacyPizza ? { ...categories, pizzeria: ['Pizza', ...categories.pizzeria] } : categories;
+}
 
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 
@@ -81,7 +86,8 @@ function validateProposal(input, current) {
       };
     }
 
-    requireValue(categories[raw.section].includes(raw.category), 'Un preparat are o categorie invalidă.');
+    const legacyPizza = pizzeria && before?.category === 'Pizza' && raw.category === 'Pizza';
+    requireValue(legacyPizza || categories[raw.section].includes(raw.category), 'Un preparat are o categorie invalidă.');
     const item = {
       id: raw.id, section: raw.section, name, price: raw.price,
       description: text(raw.description, 'Descrierea', 420, true),
@@ -100,4 +106,4 @@ function validateProposal(input, current) {
   return { items, photos };
 }
 
-module.exports = { categories, hash, MenuError, validateProposal };
+module.exports = { categories, categoriesForMenu, hash, MenuError, validateProposal };

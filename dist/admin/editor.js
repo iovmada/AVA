@@ -135,6 +135,8 @@ function openItem(item) {
   const daily = section === 'daily';
   const pizzeria = section === 'pizzeria';
   const creating = !item;
+  const availableCategories = item && !categories[section].includes(item.category)
+    ? [item.category, ...categories[section]] : categories[section];
   $('#item-dialog-title').textContent = creating ? sections[section].add : daily ? 'Editează varianta' : 'Editează preparatul';
   const generalInputs = `${field('name', daily ? 'Numele variantei' : 'Denumire', item?.name)}
     ${field('price', 'Preț (lei)', item?.price, 'number', '0.01', !pizzeria)}`;
@@ -145,8 +147,8 @@ function openItem(item) {
          ${field(`weight-${index}`, `${label} (g)`, item?.courses[index][1], 'number')}`).join('')}`
     : `${field('weight', 'Gramaj (g)', item?.weight, 'number', '1', !pizzeria)}
        ${pizzeria ? field('volume', 'Volum (ml)', item?.volume, 'number', '1', false) : ''}
-       <label>Categorie<select name="category">${categories[section].map((category) =>
-         `<option${category === (item?.category ?? filter.value) ? ' selected' : ''}>${category}</option>`).join('')}</select></label>
+       <label>Categorie<select name="category">${availableCategories.map((category) =>
+         `<option${category === (item?.category ?? filter.value) ? ' selected' : ''}>${safe(category)}</option>`).join('')}</select></label>
        <label class="field-wide">Descriere<textarea name="description" rows="3" maxlength="420">${safe(item?.description)}</textarea></label>`;
   $('#item-fields').innerHTML = generalInputs + details + (!daily ? `
     <div class="field-wide editor-photo-field">
