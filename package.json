@@ -1,10 +1,14 @@
 {
-  "name": "ava-coming-soon",
+  "name": "ava-brebu",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "AVA Brebu coming-soon page, based on the supplied Figma design.",
+  "description": "AVA Brebu website with pizzeria, restaurant and accommodation pages.",
   "scripts": {
+    "build": "node site/build.mjs",
+    "build:menu-preview": "node site/build-menu-preview.mjs",
+    "build:menu-review-preview": "node site/build-menu-preview.mjs --review",
+    "build:menu-editor-function": "node site/build-menu-preview.mjs --review --function",
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs"
   },

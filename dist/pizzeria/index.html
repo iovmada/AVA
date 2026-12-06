@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eddf">
+  <meta name="description" content="Descoperă pizzeria AVA din Brebu și meniul de pizza coaptă pe vatră.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:title" content="Pizzeria AVA • Din foc. Cu drag.">
+  <meta property="og:description" content="Descoperă pizzeria AVA din Brebu și meniul de pizza coaptă pe vatră.">
+  <title>Pizzeria AVA • Din foc. Cu drag.</title>
+  <link rel="icon" href="../assets/ava-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body class="page-pizzeria">
+  <a class="skip-link" href="#continut">Mergi la conținut</a>
+  <header class="page-header">
+      <div class="page-header-inner wrap">
+        <nav class="page-nav" aria-label="Navigare principală"><a href="../pizzeria/" aria-current="page">Pizzeria</a><a href="../restaurant/">Restaurant</a><a href="../casa/">Casa</a></nav>
+        <a class="page-brand" href="../" aria-label="AVA Brebu, acasă"><img src="../assets/site/pizza-header-logo.svg" width="127" height="127" alt=""></a>
+        <div class="page-reserve"><a class="pill pill--wine" href="#contact">Rezervă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a></div>
+      </div>
+    </header>
+  <main id="continut">
+      <section class="pizza-hero wrap" aria-labelledby="pizzeria-title">
+        <picture>
+          <source media="(max-width: 730px)"
+            srcset="../assets/pizza-portrait-640.webp 640w, ../assets/pizza-portrait-1200.webp 1200w"
+            sizes="(max-width: 425px) 390px, 92vw">
+          <img class="pizza-hero-photo" src="../assets/pizza-hero-1920.webp"
+            srcset="../assets/pizza-hero-1280.webp 1280w, ../assets/pizza-hero-1920.webp 1920w, ../assets/pizza-hero-2560.webp 2560w"
+            sizes="(min-width: 1440px) 1312px, 92vw" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="pizza-hero-copy">
+          <p class="kicker">Făină. Apă. Foc. Și un pic de suflet.</p>
+          <h1 id="pizzeria-title">Din foc.<br><em>Cu drag.</em></h1>
+          <p>Pizza coaptă pe vatră, cu lemn de fag.<br>Aluat răbdător, ingrediente bune și încă un motiv să strângi oamenii în jurul mesei.</p>
+          <div class="actions">
+            <a class="pill pill--gold" href="#meniu">Descoperă meniul<img class="icon" src="../assets/site/pizza-hero-arrow.svg" alt="" aria-hidden="true"></a>
+            <a class="text-link" href="#contact">La pachet ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="action-band wrap">
+        <div><p class="kicker">La noi sau la tine?</p><h2>Aceeași poftă bună.</h2><p>Rezervă o masă pentru ai tăi sau ia bucuria la pachet.</p></div>
+        <div class="action-stack">
+          <a class="pill pill--wine" href="#contact">Rezervă o masă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
+          <a class="pill pill--outline" href="#contact">Comandă la pachet<img class="icon" src="../assets/site/casa-header-arrow.svg" alt="" aria-hidden="true"></a>
+        </div>
+      </section>
+      <section id="meniu" class="menu-panel wrap menu-panel--wine" data-menu aria-labelledby="menu-title" style="--menu-texture: url('../assets/site/pizza-menu-texture.webp')">
+    <header class="panel-head">
+      <p class="kicker">Alege. Împarte. Mai ia o felie.</p>
+      <h2 id="menu-title">Ce-ți face poftă?</h2>
+    </header>
+    <div class="menu-filters" role="group" aria-label="Categorii de meniu">
+      <button type="button" data-menu-filter="0" aria-controls="menu-group-0" aria-pressed="true">Pizza 34 cm</button><button type="button" data-menu-filter="1" aria-controls="menu-group-1" aria-pressed="false">Pizza 48 cm</button><button type="button" data-menu-filter="2" aria-controls="menu-group-2" aria-pressed="false">Extra pizza</button><button type="button" data-menu-filter="3" aria-controls="menu-group-3" aria-pressed="false">Burgeri</button><button type="button" data-menu-filter="4" aria-controls="menu-group-4" aria-pressed="false">Paste</button><button type="button" data-menu-filter="5" aria-controls="menu-group-5" aria-pressed="false">Salate</button><button type="button" data-menu-filter="6" aria-controls="menu-group-6" aria-pressed="false">Deserturi</button><button type="button" data-menu-filter="7" aria-controls="menu-group-7" aria-pressed="false">Băuturi</button>
+    </div>
+    <div id="menu-group-0" data-menu-group="0">
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Margherita</h3><p class="dish-price">33,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping</p>
+    <p class="dish-detail">460 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>AVA</h3><p class="dish-price">42,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, bacon, ardei, măsline</p>
+    <p class="dish-detail">610 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Capriciosa</h3><p class="dish-price">41,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, salam, ciuperci, măsline</p>
+    <p class="dish-detail">610 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Gustoasă</h3><p class="dish-price">42,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline, ardei</p>
+    <p class="dish-detail">610 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Țărănească</h3><p class="dish-price">42,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, mușchi, cârnați, ciuperci, ceapă, porumb, ou</p>
+    <p class="dish-detail">630 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Quattro stagioni</h3><p class="dish-price">41,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline</p>
+    <p class="dish-detail">610 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Quattro formaggi</h3><p class="dish-price">42,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, mozzarella, topping, cașcaval afumat, gorgonzola, Gran Cucina</p>
+    <p class="dish-detail">470 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Carbonara</h3><p class="dish-price">43,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, mozzarella, topping, bacon, gorgonzola, Gran Cucina</p>
+    <p class="dish-detail">530 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Prosciutto cotto</h3><p class="dish-price">39,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă</p>
+    <p class="dish-detail">570 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Prosciutto funghi</h3><p class="dish-price">40,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, ciuperci</p>
+    <p class="dish-detail">570 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salami</h3><p class="dish-price">38,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, salam</p>
+    <p class="dish-detail">510 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Funghi</h3><p class="dish-price">36,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, ciuperci</p>
+    <p class="dish-detail">530 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Diavola</h3><p class="dish-price">38,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, salam, ardei iute, măsline</p>
+    <p class="dish-detail">555 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Tonno</h3><p class="dish-price">42,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, ceapă, ton</p>
+    <p class="dish-detail">505 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Vegetariană</h3><p class="dish-price">41,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, ciuperci, porumb, ardei, măsline</p>
+    <p class="dish-detail">610 g</p>
+  </div></article></div>
+      </div><div id="menu-group-1" data-menu-group="1" hidden>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Margherita</h3><p class="dish-price">59,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping</p>
+    <p class="dish-detail">1200 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>AVA</h3><p class="dish-price">79,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, bacon, ardei, măsline</p>
+    <p class="dish-detail">1380 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Capriciosa</h3><p class="dish-price">78,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, salam, ciuperci, măsline</p>
+    <p class="dish-detail">1590 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Gustoasă</h3><p class="dish-price">79,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline, ardei</p>
+    <p class="dish-detail">1590 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Țărănească</h3><p class="dish-price">79,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, mușchi, cârnați, ciuperci, ceapă, porumb, ou</p>
+    <p class="dish-detail">1510 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Quattro stagioni</h3><p class="dish-price">78,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline</p>
+    <p class="dish-detail">1590 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Quattro formaggi</h3><p class="dish-price">79,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, mozzarella, topping, cașcaval afumat, gorgonzola, Gran Cucina</p>
+    <p class="dish-detail">1310 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Carbonara</h3><p class="dish-price">79,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, mozzarella, topping, bacon, gorgonzola, Gran Cucina</p>
+    <p class="dish-detail">1310 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Prosciutto cotto</h3><p class="dish-price">76,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă</p>
+    <p class="dish-detail">1400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Prosciutto funghi</h3><p class="dish-price">77,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, șuncă, ciuperci</p>
+    <p class="dish-detail">1400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salami</h3><p class="dish-price">75,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, salam</p>
+    <p class="dish-detail">1300 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Funghi</h3><p class="dish-price">74,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, ciuperci</p>
+    <p class="dish-detail">1280 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Diavola</h3><p class="dish-price">76,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, salam, ardei iute, măsline</p>
+    <p class="dish-detail">1290 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Tonno</h3><p class="dish-price">79,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, mozzarella, topping, ceapă, ton</p>
+    <p class="dish-detail">1280 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Vegetariană</h3><p class="dish-price">77,90 <small>lei</small></p></div>
+    <p class="dish-description">Aluat pizza, suc de roșii, ciuperci, porumb, ardei, măsline</p>
+    <p class="dish-detail">1570 g</p>
+  </div></article></div>
+      </div><div id="menu-group-2" data-menu-group="2" hidden>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos de usturoi</h3><p class="dish-price">4 <small>lei</small></p></div>
+
+
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ketchup</h3><p class="dish-price">3,50 <small>lei</small></p></div>
+
+
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ambalaj pizza (Mic)</h3><p class="dish-price">3 <small>lei</small></p></div>
+
+
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ambalaj pizza (Mare)</h3><p class="dish-price">3,50 <small>lei</small></p></div>
+
+
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Caserolă</h3><p class="dish-price">3,50 <small>lei</small></p></div>
+
+
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Plasă</h3><p class="dish-price">1 <small>lei</small></p></div>
+
+
+  </div></article></div>
+      </div><div id="menu-group-3" data-menu-group="3" hidden>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger Clasic</h3><p class="dish-price">31 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos dulce/acrișor 10 g, salată verde</p>
+    <p class="dish-detail">230 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger Mexican</h3><p class="dish-price">33 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos chili 10 g, ardei iute jalapeño 10 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă</p>
+    <p class="dish-detail">300 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Cheeseburger</h3><p class="dish-price">38 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos cheddar cald 100 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă</p>
+    <p class="dish-detail">370 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger AVA</h3><p class="dish-price">33 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, bacon 20 g, ceapă roșie, salată, salată coleslaw 30 g, roșii, ceapă crocantă</p>
+    <p class="dish-detail">300 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger Clasic + cartofi prăjiți și sos</h3><p class="dish-price">36 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos dulce/acrișor 10 g, salată verde, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g</p>
+    <p class="dish-detail">360 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger Mexican + cartofi prăjiți și sos</h3><p class="dish-price">38 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos chili 10 g, ardei iute jalapeño 10 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos chili 40 g</p>
+    <p class="dish-detail">440 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Cheeseburger meniu + cartofi prăjiți și sos</h3><p class="dish-price">45 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos cheddar 10 g, bacon 20 g, salată, roșii, ceapă, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 10 g, sos cheddar cald 80 g, sos dulce/picant 40 g</p>
+    <p class="dish-detail">480 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger AVA + cartofi prăjiți și sos</h3><p class="dish-price">38 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, bacon 20 g, ceapă roșie, salată, salată coleslaw 30 g, roșii, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g</p>
+    <p class="dish-detail">440 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger Mexican Meniu</h3><p class="dish-price">45 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos chili 10 g, ardei iute 10 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos chili 40 g, doză de cola 330 ml</p>
+    <p class="dish-detail">440 g / 330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Meniu Burger Clasic</h3><p class="dish-price">43 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos roze dulce/acrișor 20 g, salată verde, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g, doză de cola 330 ml</p>
+    <p class="dish-detail">360 g / 330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Cheeseburger meniu</h3><p class="dish-price">50 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos cheddar 10 g, sos cheddar cald 80 g, bacon 20 g, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g, ceapă roșie, salată roșie, ceapă crocantă, doză de cola 330 ml</p>
+    <p class="dish-detail">480 g / 330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Burger AVA meniu</h3><p class="dish-price">45 <small>lei</small></p></div>
+    <p class="dish-description">Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, bacon 20 g, ceapă roșie, salată, salată coleslaw 30 g, roșii, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g, doză de cola 330 ml</p>
+    <p class="dish-detail">440 g / 330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Chicken Burger</h3><p class="dish-price">28 <small>lei</small></p></div>
+    <p class="dish-description">File din piept de pui pane 60% pui 100 g (produs congelat), chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, salată 10 g</p>
+    <p class="dish-detail">230 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Chicken Burger + cartofi și sos</h3><p class="dish-price">33 <small>lei</small></p></div>
+    <p class="dish-description">File din piept de pui pane 60% pui 100 g (produs congelat), chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, salată 10 g, cartofi prăjiți 100 g (produs congelat), sos 30 g</p>
+    <p class="dish-detail">360 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Meniu Chicken Crispy</h3><p class="dish-price">35 <small>lei</small></p></div>
+    <p class="dish-description">File din piept de pui pane 60% pui 200 g (produs congelat), cartofi prăjiți 100 g (produs congelat), sos de usturoi 30 g, pituțe 50 g</p>
+    <p class="dish-detail">380 g / 330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Supliment carne Black Angus</h3><p class="dish-price">15 <small>lei</small></p></div>
+
+    <p class="dish-detail">100 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos cheddar</h3><p class="dish-price">4 <small>lei</small></p></div>
+
+    <p class="dish-detail">40 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos dulce/acrișor</h3><p class="dish-price">4 <small>lei</small></p></div>
+
+    <p class="dish-detail">40 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos dulce acrișor/picant</h3><p class="dish-price">4 <small>lei</small></p></div>
+
+    <p class="dish-detail">40 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos chili</h3><p class="dish-price">4 <small>lei</small></p></div>
+
+    <p class="dish-detail">40 g</p>
+  </div></article></div>
+      </div><div id="menu-group-4" data-menu-group="4" hidden>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste cu sos de roșii</h3><p class="dish-price">25 <small>lei</small></p></div>
+    <p class="dish-description">Sos de roșii cu busuioc Barilla, penne Barilla</p>
+    <p class="dish-detail">450 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste Arrabiata</h3><p class="dish-price">27 <small>lei</small></p></div>
+    <p class="dish-description">Sos de roșii cu busuioc Barilla, penne Barilla, ardei iute</p>
+    <p class="dish-detail">450 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste Napoletana</h3><p class="dish-price">29 <small>lei</small></p></div>
+    <p class="dish-description">Sos Napoletana Barilla, penne Barilla, morcovi, ceapă, pulpă de roșii, busuioc</p>
+    <p class="dish-detail">450 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste Amatriciana</h3><p class="dish-price">33 <small>lei</small></p></div>
+    <p class="dish-description">Bacon, ceapă, sos Napoletana Barilla, penne Barilla</p>
+    <p class="dish-detail">500 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste cu ton</h3><p class="dish-price">33 <small>lei</small></p></div>
+    <p class="dish-description">Paste, mozzarella, ton, Gran Cucina, piper</p>
+    <p class="dish-detail">450 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste Carbonara</h3><p class="dish-price">34 <small>lei</small></p></div>
+    <p class="dish-description">Penne Barilla, bacon, mozzarella, Gran Cucina, piper</p>
+    <p class="dish-detail">420 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste quattro formaggi</h3><p class="dish-price">34 <small>lei</small></p></div>
+    <p class="dish-description">Penne Barilla, mozzarella, gorgonzola, cașcaval afumat, topping, Gran Cucina</p>
+    <p class="dish-detail">400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Paste cu șuncă</h3><p class="dish-price">33 <small>lei</small></p></div>
+    <p class="dish-description">Paste, mozzarella, șuncă, Gran Cucina, piper</p>
+    <p class="dish-detail">420 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Gran Spicco</h3><p class="dish-price">4 <small>lei</small></p></div>
+    <p class="dish-description">Formaggio da tavola (brânză dură)</p>
+    <p class="dish-detail">30 g</p>
+  </div></article></div>
+      </div><div id="menu-group-5" data-menu-group="5" hidden>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salata AVA</h3><p class="dish-price">34 <small>lei</small></p></div>
+    <p class="dish-description">Salată verde, bacon prăjit în cuptor, roșii, castraveți, ardei, mozzarella, topping, porumb, crutoane</p>
+    <p class="dish-detail">400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salata cu ton</h3><p class="dish-price">32 <small>lei</small></p></div>
+    <p class="dish-description">Salată verde, ton, roșii, ceapă roșie, piper, mozzarella, topping, crutoane</p>
+    <p class="dish-detail">400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salata cu ciuperci</h3><p class="dish-price">27 <small>lei</small></p></div>
+    <p class="dish-description">Salată verde, ciuperci la cuptor, roșii, ardei, porumb, măsline, mozzarella, topping, crutoane</p>
+    <p class="dish-detail">400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salata cu șuncă</h3><p class="dish-price">30 <small>lei</small></p></div>
+    <p class="dish-description">Salată verde, roșii, șuncă, ceapă, ardei, castravete, mozzarella, topping, crutoane</p>
+    <p class="dish-detail">400 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Salata de pui</h3><p class="dish-price">32 <small>lei</small></p></div>
+    <p class="dish-description">Salată verde 100 g, roșii 70 g, castraveți 30 g, file din piept de pui pane 60% pui 120 g (produs congelat), crutoane 30 g, mozzarella 30 g, topping pizza 20 g</p>
+
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ton</h3><p class="dish-price">9 <small>lei</small></p></div>
+
+    <p class="dish-detail">80 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Măsline</h3><p class="dish-price">1 <small>lei</small></p></div>
+
+    <p class="dish-detail">30 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Porumb</h3><p class="dish-price">1 <small>lei</small></p></div>
+
+    <p class="dish-detail">30 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ciuperci</h3><p class="dish-price">5 <small>lei</small></p></div>
+
+    <p class="dish-detail">100 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Mozzarella</h3><p class="dish-price">6 <small>lei</small></p></div>
+
+    <p class="dish-detail">100 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Bacon</h3><p class="dish-price">6 <small>lei</small></p></div>
+
+    <p class="dish-detail">100 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos</h3><p class="dish-price">4 <small>lei</small></p></div>
+    <p class="dish-description">Ulei de măsline, iaurt, smântână, muștar, oțet, maioneză</p>
+    <p class="dish-detail">50 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sos de usturoi</h3><p class="dish-price">3 <small>lei</small></p></div>
+    <p class="dish-description">Smântână 12% grăsime, sare, ulei de măsline, usturoi</p>
+    <p class="dish-detail">50 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ketchup dulce și picant</h3><p class="dish-price">2 <small>lei</small></p></div>
+
+    <p class="dish-detail">50 g</p>
+  </div></article></div>
+      </div><div id="menu-group-6" data-menu-group="6" class="menu-empty" hidden>
+        <h3>Deserturi</h3><p>Preparatele din această categorie vor fi adăugate în curând.</p>
+      </div><div id="menu-group-7" data-menu-group="7" hidden>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Cafea Lavazza</h3><p class="dish-price">9 <small>lei</small></p></div>
+    <p class="dish-description">Cafea Lavazza, lapte, covrig</p>
+    <p class="dish-detail">50 g / 100 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Cappuccino &amp; covrig</h3><p class="dish-price">10 <small>lei</small></p></div>
+    <p class="dish-description">Cafea Lavazza, spumă de lapte, lapte, covrig inclus</p>
+    <p class="dish-detail">50 g / 150 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Latte Macchiato &amp; covrig</h3><p class="dish-price">13 <small>lei</small></p></div>
+    <p class="dish-description">Cafea Lavazza, spumă de lapte, lapte, covrig</p>
+    <p class="dish-detail">50 g / 250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ceai fierbinte &amp; covrig</h3><p class="dish-price">9 <small>lei</small></p></div>
+    <p class="dish-description">Ceai de fructe de pădure, mentă, lămâie, negru sau verde, covrig</p>
+    <p class="dish-detail">50 g / 200 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Espresso dublu</h3><p class="dish-price">18 <small>lei</small></p></div>
+    <p class="dish-description">Cafea Lavazza, lapte</p>
+    <p class="dish-detail">150 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ciocolată caldă</h3><p class="dish-price">11 <small>lei</small></p></div>
+    <p class="dish-description">Praf de ciocolată, lapte, frișcă</p>
+    <p class="dish-detail">150 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Lapte cald</h3><p class="dish-price">3,90 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Lapte pentru cafea</h3><p class="dish-price">0,50 <small>lei</small></p></div>
+
+    <p class="dish-detail">per cutiuță</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Miere</h3><p class="dish-price">1 <small>lei</small></p></div>
+
+    <p class="dish-detail">per plic</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Dorna plată</h3><p class="dish-price">8 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Dorna minerală</h3><p class="dish-price">8 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Coca-Cola</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Fanta portocale</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Fanta lămâie</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Fanta Madness</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Sprite</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Cappy (Portocale, piersici)</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Schweppes (Kinley, mandarină)</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Nestea (Piersici, lămâi)</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Fresh de portocale</h3></div>
+    <p class="dish-description">Portocale, gheață</p>
+    <p class="dish-detail">300 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Fresh de grapefruit</h3></div>
+    <p class="dish-description">Grapefruit, gheață</p>
+    <p class="dish-detail">300 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Fresh mixt</h3></div>
+    <p class="dish-description">Grapefruit, portocale, gheață</p>
+    <p class="dish-detail">300 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus Draft</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">400 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Azuga Weissbier/Märzen</h3><p class="dish-price">18 <small>lei</small></p></div>
+
+    <p class="dish-detail">500 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Peroni</h3><p class="dish-price">13 <small>lei</small></p></div>
+
+    <p class="dish-detail">500 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Peroni Capri</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Pilsner Urquell</h3><p class="dish-price">12 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Kozel Lager</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">500 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Kozel Dark</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">500 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus IPA</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus nefiltrat</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus Pilsner</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus Black</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus Retro</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">500 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Peroni F.A.</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus F.A.</h3><p class="dish-price">10 <small>lei</small></p></div>
+
+    <p class="dish-detail">500 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Ursus Cooler (Lămâie, cireșe, grepfrut)</h3><p class="dish-price">10 <small>lei</small></p></div>
+
+    <p class="dish-detail">330 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Vin fiert</h3><p class="dish-price">15 <small>lei</small></p></div>
+    <p class="dish-description">Zahăr și condimente pentru vin</p>
+    <p class="dish-detail">250 ml</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h3>Vin la pahar</h3><p class="dish-price">11 <small>lei</small></p></div>
+
+    <p class="dish-detail">200 ml</p>
+  </div></article></div>
+      </div>
+    <p class="menu-review-note">Meniu de prezentare. Produsele și prețurile se confirmă înainte de lansare.</p>
+  </section>
+      <section class="related wrap">
+      <div class="related-head"><h2>Mai rămâi puțin.</h2></div>
+      <div class="related-grid related-grid--seal">
+        <a class="related-card " href="../restaurant/">
+      <img class="related-photo" src="../assets/site/home-dining.webp" alt="" loading="lazy" decoding="async">
+      <div><h3>Restaurantul nostru</h3>
+      <p class="related-description">Bucate bănățene, rețete de familie și loc pentru toți ai tăi. Gustul acela pe care îl recunoști din prima.</p></div>
+      <img class="icon" src="../assets/site/home-story-arrow.svg" alt="" aria-hidden="true">
+    </a>
+        <img class="related-seal" src="../assets/site/pizza-seal.svg" alt="" loading="lazy" decoding="async">
+        <a class="related-card " href="../casa/">
+      <img class="related-photo" src="../assets/site/home-dining.webp" alt="" loading="lazy" decoding="async">
+      <div><h3>Cazare</h3>
+      <p class="related-description">Bucate bănățene, rețete de familie și loc pentru toți ai tăi. Gustul acela pe care îl recunoști din prima.</p></div>
+      <img class="icon" src="../assets/site/home-story-arrow.svg" alt="" aria-hidden="true">
+    </a>
+      </div>
+    </section></main>
+  <footer id="contact" class="site-footer site-footer--patterned">
+      <div class="wrap">
+
+        <div class="footer-head">
+          <h2>Hai să ne vedem.</h2>
+          <a class="footer-direction" href="https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia" aria-label="Găsește Brebu pe hartă"><img class="icon" src="../assets/site/home-footer-arrow.svg" alt="" aria-hidden="true"></a>
+        </div>
+        <div class="footer-columns">
+          <a class="footer-brand" href="../" aria-label="AVA Brebu, acasă">
+            <img class="footer-seal" src="../assets/site/home-footer-logo.svg" alt="" loading="lazy" decoding="async">
+          </a>
+          <nav class="footer-links" aria-label="Explorează">
+            <p class="kicker">Explorează</p>
+            <a href="../pizzeria/">Pizzeria</a><a href="../restaurant/">Restaurant</a><a href="../casa/">Casa</a>
+          </nav>
+          <div class="footer-links">
+            <p class="kicker">Planifică o vizită</p>
+            <details class="footer-contact">
+              <summary>Contact &amp; rezervări <span aria-hidden="true">↗</span></summary>
+              <div class="footer-contact-copy"><p>Brebu, Caraș-Severin</p><p class="footer-note">Detaliile de rezervare vor fi publicate aici.</p></div>
+            </details>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia">Cum ajungi la noi <span aria-hidden="true">↗</span></a>
+            <a href="../restaurant/#meniul-zilei">Meniul zilei <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="footer-links">
+            <p class="kicker">Ținem legătura</p>
+            <p>Instagram <span aria-hidden="true">↗</span></p>
+            <p>Facebook <span aria-hidden="true">↗</span></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 AVA</p>
+          <p class="footer-legal">Confidențialitate Cookies ANPC</p>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>
