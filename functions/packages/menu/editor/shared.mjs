@@ -1,12 +1,14 @@
-const directions = 'https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia';
+const diningPhone = '+40 734 229 229';
+const diningCall = `tel:${diningPhone.replaceAll(' ', '')}`;
+const diningMap = 'https://maps.app.goo.gl/gPSRSJkumgxwuME99';
+const casaMap = 'https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia';
 const destinations = [
   ['pizzeria/', 'Pizzeria'],
   ['restaurant/', 'Restaurant'],
   ['casa/', 'Casa'],
 ];
 
-export function layoutFor(page) {
-  const base = page === 'home' ? './' : '../';
+export function layoutFor(page, base = page === 'home' ? './' : '../') {
   const asset = (file) => `${base}assets/site/${file}`;
   const icon = (file) => `<img class="icon" src="${asset(file)}" alt="" aria-hidden="true">`;
   const photo = (file, alt, classes = '', eager = false) =>
@@ -24,7 +26,7 @@ export function layoutFor(page) {
       : `<img src="${asset(page === 'pizzeria' ? 'pizza-header-logo.svg' : 'restaurant-header-logo.svg')}" width="127" height="127" alt="">`;
     const reserve = page === 'casa'
       ? button('Întreabă de o cameră', '#contact', 'outline', 'casa-header-arrow.svg')
-      : button('Rezervă', '#contact', page === 'restaurant' ? 'green' : 'wine', 'home-reserve-arrow.svg');
+      : button('Rezervă', diningCall, page === 'restaurant' ? 'green' : 'wine', 'home-reserve-arrow.svg');
     return `<header class="page-header${page === 'casa' ? ' page-header--casa' : ''}">
       <div class="page-header-inner wrap">
         <nav class="page-nav" aria-label="Navigare principală">${links}</nav>
@@ -56,14 +58,14 @@ export function layoutFor(page) {
 
   function footer() {
     const casa = page === 'casa';
-    const reservationNote = '<p class="footer-note">Detaliile de rezervare vor fi publicate aici.</p>';
+    const directions = casa ? casaMap : diningMap;
     const arrow = '<span aria-hidden="true">↗</span>';
     return `<footer id="contact" class="site-footer ${casa ? 'site-footer--casa' : 'site-footer--patterned'}">
       <div class="wrap">
         ${casa ? '<p class="kicker">Suntem aici. Cu drag.</p>' : ''}
         <div class="footer-head">
           <h2>${casa ? 'Ne vedem la Ava.' : 'Hai să ne vedem.'}</h2>
-          <a class="footer-direction" href="${directions}" aria-label="Găsește Brebu pe hartă">${icon(casa ? 'casa-footer-arrow.svg' : 'home-footer-arrow.svg')}</a>
+          <a class="footer-direction" href="${directions}" aria-label="${casa ? 'Găsește Brebu pe hartă' : 'Găsește AVA Brebu pe Google Maps'}">${icon(casa ? 'casa-footer-arrow.svg' : 'home-footer-arrow.svg')}</a>
         </div>
         <div class="footer-columns">
           <a class="footer-brand" href="${base}" aria-label="AVA Brebu, acasă">
@@ -74,18 +76,15 @@ export function layoutFor(page) {
             ${destinations.map(([path, label]) => `<a href="${base}${path}">${label}</a>`).join('')}
           </nav>
           <div class="footer-links">
-            <p class="kicker">Planifică o vizită</p>
-            ${casa ? '' : `<details class="footer-contact">
-              <summary>Contact &amp; rezervări ${arrow}</summary>
-              <div class="footer-contact-copy"><p>Brebu, Caraș-Severin</p>${reservationNote}</div>
-            </details>`}
-            <a href="${directions}">Cum ajungi la noi ${arrow}</a>
+            <p class="kicker">${casa ? 'Planifică o vizită' : 'Contact &amp; rezervări'}</p>
+            ${casa ? '' : `<a href="${diningCall}">${diningPhone}</a>`}
+            <a href="${directions}">${casa ? 'Cum ajungi la noi' : 'Brebu, Caraș-Severin'} ${arrow}</a>
             <a href="${base}restaurant/#meniul-zilei">Meniul zilei${casa ? '' : ` ${arrow}`}</a>
           </div>
           ${casa ? `<div class="footer-links">
             <p class="kicker">Contact &amp; rezervări</p>
             <p>Brebu, Caraș-Severin</p>
-            ${reservationNote}
+            <p class="footer-note">Detaliile de rezervare vor fi publicate aici.</p>
           </div>` : `<div class="footer-links">
             <p class="kicker">Ținem legătura</p>
             <p>Instagram ${arrow}</p>
@@ -127,7 +126,7 @@ export function layoutFor(page) {
 `;
   }
 
-  return { base, asset, button, icon, photo, document, relatedSection };
+  return { base, asset, button, icon, photo, document, relatedSection, diningCall };
 }
 
 export function escapeHtml(value) {
@@ -136,27 +135,29 @@ export function escapeHtml(value) {
   })[character]);
 }
 
-function menuItem({ name, price, description, weight, volume, note }) {
-  const portion = [weight && `${weight} g`, volume && `${volume} ml`].filter(Boolean).join(' / ');
-  const detail = [portion, note].filter(Boolean).join(' · ');
+function menuItem({ name, price, description, weight, volume, sideWeights = [], servings, note, section }, heading) {
+  const grams = value => `${section === 'restaurant' ? value.toLocaleString('ro-RO') : value} g`;
+  const portion = [weight && grams(weight), volume && `${volume} ml`, ...sideWeights.map(grams)].filter(Boolean).join(' / ');
+  const people = servings && `${servings} ${servings === 1 ? 'persoană' : 'persoane'}`;
+  const detail = [people, portion, note].filter(Boolean).join(' · ');
   const formattedPrice = price?.toLocaleString('ro-RO', { minimumFractionDigits: Number.isInteger(price) ? 0 : 2 });
   return `<div class="dish-copy">
-    <div class="dish-title"><h3>${escapeHtml(name)}</h3>${price == null ? '' : `<p class="dish-price">${formattedPrice} <small>lei</small></p>`}</div>
-    ${description ? `<p class="dish-description">${escapeHtml(description)}</p>` : ''}
+    <div class="dish-title"><${heading}>${escapeHtml(name)}</${heading}>${price == null ? '' : `<p class="dish-price">${formattedPrice} <small>lei</small></p>`}</div>
+    ${description ? `<p class="dish-description">${escapeHtml(description).replaceAll('\n', '<br>')}</p>` : ''}
     ${detail ? `<p class="dish-detail">${escapeHtml(detail)}</p>` : ''}
   </div>`;
 }
 
-function menuGroup(ui, entries) {
+export function menuGroup(ui, entries, heading = 'h3') {
   const withPhoto = entries.filter(({ photo }) => photo);
   const withoutPhoto = entries.filter(({ photo }) => !photo);
   return `${withPhoto.length ? `<p class="kicker menu-featured-label">Recomandările casei</p><div class="dish-grid dish-grid--featured">
     ${withPhoto.map((item) => `<article class="featured-dish">
       <div class="featured-photo">${ui.photo(escapeHtml(item.photo), escapeHtml(item.name))}${item.label ? `<span class="featured-label">${escapeHtml(item.label)}</span>` : ''}</div>
-      ${menuItem(item)}
+      ${menuItem(item, heading)}
     </article>`).join('')}
   </div>` : ''}
-  ${withoutPhoto.length ? `<div class="dish-grid">${withoutPhoto.map((item) => `<article class="dish">${menuItem(item)}</article>`).join('')}</div>` : ''}`;
+  ${withoutPhoto.length ? `<div class="dish-grid">${withoutPhoto.map((item) => `<article class="dish">${menuItem(item, heading)}</article>`).join('')}</div>` : ''}`;
 }
 
 export function menuPanel(ui, { title, caption, categories, items, texture, tone, mobileSelect = false }) {

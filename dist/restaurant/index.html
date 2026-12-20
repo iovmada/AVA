@@ -20,20 +20,26 @@
       <div class="page-header-inner wrap">
         <nav class="page-nav" aria-label="Navigare principală"><a href="../pizzeria/">Pizzeria</a><a href="../restaurant/" aria-current="page">Restaurant</a><a href="../casa/">Casa</a></nav>
         <a class="page-brand" href="../" aria-label="AVA Brebu, acasă"><img src="../assets/site/restaurant-header-logo.svg" width="127" height="127" alt=""></a>
-        <div class="page-reserve"><a class="pill pill--green" href="#contact">Rezervă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a></div>
+        <div class="page-reserve"><a class="pill pill--green" href="tel:+40734229229">Rezervă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a></div>
       </div>
     </header>
   <main id="continut">
       <section class="restaurant-hero wrap" aria-labelledby="restaurant-title">
-        <div>
+        <picture>
+          <source media="(max-width: 500px)" srcset="../assets/restaurant-hero-room-mobile.webp">
+          <img class="restaurant-hero-photo" src="../assets/restaurant-hero-room-2020.webp"
+            srcset="../assets/restaurant-hero-room-1280.webp 1280w, ../assets/restaurant-hero-room-2020.webp 2020w"
+            sizes="(min-width: 1440px) 1312px, 92vw" alt="Sală de restaurant luminată cald, cu mese pregătite și oameni în mișcare"
+            width="2020" height="778" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="restaurant-hero-copy">
           <h1 id="restaurant-title">Gustul care<br>ne aduce<br>împreună.</h1>
           <p>Rețete de familie, bucate făcute cu grijă și loc pentru toți ai tăi. La noi, o masă bună se întinde mereu la povești.</p>
           <div class="actions">
-            <a class="pill pill--green" href="#meniul-zilei">Vezi meniul zilei<img class="icon" src="../assets/site/restaurant-hero-arrow.svg" alt="" aria-hidden="true"></a>
-            <a class="text-link" href="#contact">Rezervă o masă ↗</a>
+            <a class="pill pill--gold" href="#meniul-zilei">Vezi meniul zilei<img class="icon" src="../assets/site/pizza-hero-arrow.svg" alt="" aria-hidden="true"></a>
+            <a class="text-link" href="tel:+40734229229">Rezervă o masă ↗</a>
           </div>
         </div>
-        <img class="restaurant-hero-photo" src="../assets/site/restaurant-hero-ciolan.webp" alt="Ciolan de porc crocant cu cartofi rumeniți" fetchpriority="high" decoding="async">
       </section>
       <section class="daily-panel wrap" id="meniul-zilei" aria-labelledby="daily-title" style="--menu-texture: url('../assets/site/restaurant-daily-texture.webp')">
     <header class="panel-head">
@@ -74,70 +80,93 @@
     <p class="daily-portion-note">Gramajele și porțiile sunt orientative.</p>
     <div class="daily-footer">
       <div><h3>Veniți mai mulți? Vă facem loc.</h3><p>Pentru grupuri și mese în familie, pregătim totul din timp.</p></div>
-      <a class="pill pill--cream" href="#contact">Contactează-ne<img class="icon" src="../assets/site/restaurant-daily-arrow.svg" alt="" aria-hidden="true"></a>
+      <a class="pill pill--cream" href="tel:+40734229229">Contactează-ne<img class="icon" src="../assets/site/restaurant-daily-arrow.svg" alt="" aria-hidden="true"></a>
     </div>
   </section>
-      <section id="meniu" class="menu-panel wrap menu-panel--green" data-menu aria-labelledby="menu-title" style="--menu-texture: url('../assets/site/restaurant-menu-texture.webp')">
+      <section id="meniu" class="menu-panel wrap menu-panel--green menu-panel--mobile-select" aria-labelledby="menu-title" style="--menu-texture: url('../assets/site/restaurant-menu-texture.webp')">
     <header class="panel-head">
       <p class="kicker">À la carte / Rețete cu rost</p>
       <h2 id="menu-title">Din bucătăria noastră.</h2>
     </header>
-    <div class="menu-filters" role="group" aria-label="Categorii de meniu">
-      <button type="button" data-menu-filter="0" aria-controls="menu-group-0" aria-pressed="true">Feluri principale</button><button type="button" data-menu-filter="1" aria-controls="menu-group-1" aria-pressed="false">Ciorbe</button><button type="button" data-menu-filter="2" aria-controls="menu-group-2" aria-pressed="false">Garnituri</button><button type="button" data-menu-filter="3" aria-controls="menu-group-3" aria-pressed="false">Deserturi</button><button type="button" data-menu-filter="4" aria-controls="menu-group-4" aria-pressed="false">Băuturi</button>
-    </div>
-    <div id="menu-group-0" data-menu-group="0">
-        <p class="kicker menu-featured-label">Recomandările casei</p><div class="dish-grid dish-grid--featured">
-    <article class="featured-dish">
-      <div class="featured-photo"><img class="" src="../assets/site/restaurant-ciolan.webp" alt="Ciolan crocant" loading="lazy" decoding="async"><span class="featured-label">La cuptor</span></div>
-      <div class="dish-copy">
-    <div class="dish-title"><h3>Ciolan crocant</h3><p class="dish-price">58 <small>lei</small></p></div>
-    <p class="dish-description">Ciolan rumenit la cuptor, cartofi aurii și sos de friptură.</p>
-    <p class="dish-detail">650 g · La cuptor</p>
-  </div>
-    </article><article class="featured-dish">
-      <div class="featured-photo"><img class="" src="../assets/site/restaurant-tochitura.webp" alt="Tochitură cu mămăligă" loading="lazy" decoding="async"><span class="featured-label">Rețetă de casă</span></div>
-      <div class="dish-copy">
-    <div class="dish-title"><h3>Tochitură cu mămăligă</h3><p class="dish-price">46 <small>lei</small></p></div>
-    <p class="dish-description">Carne de porc, cârnați și mămăligă, în sos de casă.</p>
-    <p class="dish-detail">450 g · Rețetă de casă</p>
-  </div>
-    </article>
-  </div>
+    <label class="menu-category-picker">
+      <span class="sr-only">Mergi la categorie</span>
+      <select data-menu-jump>
+        <option value="">Mergi la categorie</option>
+        <option value="supe-si-ciorbe">Supe și ciorbe</option><option value="specialitati-la-cuptor">Specialități la cuptor</option><option value="preparate-traditionale">Preparate tradiționale</option><option value="platouri">Platouri</option><option value="deserturi">Deserturi</option>
+      </select>
+    </label>
+    <nav class="menu-filters" aria-label="Categorii de meniu">
+      <a href="#supe-si-ciorbe">Supe și ciorbe</a><a href="#specialitati-la-cuptor">Specialități la cuptor</a><a href="#preparate-traditionale">Preparate tradiționale</a><a href="#platouri">Platouri</a><a href="#deserturi">Deserturi</a>
+    </nav>
+    <section class="menu-section" id="supe-si-ciorbe" aria-labelledby="supe-si-ciorbe-title" tabindex="-1">
+      <h3 id="supe-si-ciorbe-title">Supe și ciorbe</h3>
+
   <div class="dish-grid"><article class="dish"><div class="dish-copy">
-    <div class="dish-title"><h3>Tocană de vițel</h3><p class="dish-price">48 <small>lei</small></p></div>
-    <p class="dish-description">Carne fragedă de vițel, sos de legume, mămăligă</p>
-    <p class="dish-detail">450 g · Rețetă de familie</p>
+    <div class="dish-title"><h4>Supă de pui cu tăieței</h4><p class="dish-price">18 <small>lei</small></p></div>
+
+    <p class="dish-detail">350 ml</p>
   </div></article><article class="dish"><div class="dish-copy">
-    <div class="dish-title"><h3>Sarmale ca acasă</h3><p class="dish-price">44 <small>lei</small></p></div>
-    <p class="dish-description">Sarmale în foi de varză, afumătură, smântână, mămăligă</p>
-    <p class="dish-detail">420 g</p>
+    <div class="dish-title"><h4>Ciorbă de burtă</h4><p class="dish-price">29 <small>lei</small></p></div>
+    <p class="dish-description">Smântână, ardei iute și pâinea casei.</p>
+    <p class="dish-detail">350 ml / 40 g / 10 g / 100 g</p>
   </div></article><article class="dish"><div class="dish-copy">
-    <div class="dish-title"><h3>Șnițel bănățean</h3><p class="dish-price">42 <small>lei</small></p></div>
-    <p class="dish-description">Cotlet de porc, pesmet auriu, cartofi prăjiți, salată</p>
-    <p class="dish-detail">450 g</p>
-  </div></article><article class="dish"><div class="dish-copy">
-    <div class="dish-title"><h3>Papricaș de pui</h3><p class="dish-price">42 <small>lei</small></p></div>
-    <p class="dish-description">Pui fraged, sos de ardei, găluște de casă</p>
-    <p class="dish-detail">480 g</p>
-  </div></article><article class="dish"><div class="dish-copy">
-    <div class="dish-title"><h3>Păstrăv la grătar</h3><p class="dish-price">52 <small>lei</small></p></div>
-    <p class="dish-description">Păstrăv întreg, legume de sezon, lămâie</p>
-    <p class="dish-detail">400 g</p>
-  </div></article><article class="dish"><div class="dish-copy">
-    <div class="dish-title"><h3>Legume din grădină</h3><p class="dish-price">34 <small>lei</small></p></div>
-    <p class="dish-description">Legume coapte, cremă de fasole, verdețuri proaspete</p>
-    <p class="dish-detail">350 g · De post</p>
+    <div class="dish-title"><h4>Ciorbă de fasole</h4><p class="dish-price">27 <small>lei</small></p></div>
+    <p class="dish-description">Salată de varză acră și pâinea casei.</p>
+    <p class="dish-detail">350 ml / 100 g / 100 g</p>
   </div></article></div>
-      </div><div id="menu-group-1" data-menu-group="1" class="menu-empty" hidden>
-        <h3>Ciorbe</h3><p>Preparatele din această categorie vor fi adăugate în curând.</p>
-      </div><div id="menu-group-2" data-menu-group="2" class="menu-empty" hidden>
-        <h3>Garnituri</h3><p>Preparatele din această categorie vor fi adăugate în curând.</p>
-      </div><div id="menu-group-3" data-menu-group="3" class="menu-empty" hidden>
-        <h3>Deserturi</h3><p>Preparatele din această categorie vor fi adăugate în curând.</p>
-      </div><div id="menu-group-4" data-menu-group="4" class="menu-empty" hidden>
-        <h3>Băuturi</h3><p>Preparatele din această categorie vor fi adăugate în curând.</p>
-      </div>
-    <p class="menu-review-note">Meniu de prezentare. Produsele și prețurile se confirmă înainte de lansare.</p>
+    </section><section class="menu-section" id="specialitati-la-cuptor" aria-labelledby="specialitati-la-cuptor-title" tabindex="-1">
+      <h3 id="specialitati-la-cuptor-title">Specialități la cuptor</h3>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Coaste de porc la cuptor</h4><p class="dish-price">55 <small>lei</small></p></div>
+    <p class="dish-description">Cartofi aurii, salată asortată, sos barbecue și pâinea casei.</p>
+    <p class="dish-detail">800 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Ceafă de porc la cuptor</h4><p class="dish-price">40 <small>lei</small></p></div>
+    <p class="dish-description">Cartofi aurii, salată de ardei copți și pâinea casei.</p>
+    <p class="dish-detail">600 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Pulpe de pui dezosate la cuptor</h4><p class="dish-price">35 <small>lei</small></p></div>
+    <p class="dish-description">Cartofi prăjiți rondele, sos de usturoi și pâinea casei.</p>
+    <p class="dish-detail">450 g</p>
+  </div></article></div>
+    </section><section class="menu-section" id="preparate-traditionale" aria-labelledby="preparate-traditionale-title" tabindex="-1">
+      <h3 id="preparate-traditionale-title">Preparate tradiționale</h3>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Ciolan de porc la cuptor cu fasole</h4><p class="dish-price">95 <small>lei</small></p></div>
+    <p class="dish-description">Iahnie de fasole, salată de varză acră și pâinea casei.</p>
+    <p class="dish-detail">1.100 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Sarmale cu mămăligă</h4><p class="dish-price">29 <small>lei</small></p></div>
+    <p class="dish-description">Smântână și ardei iute.</p>
+    <p class="dish-detail">400 g</p>
+  </div></article></div>
+    </section><section class="menu-section" id="platouri" aria-labelledby="platouri-title" tabindex="-1">
+      <h3 id="platouri-title">Platouri</h3>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Platou țărănesc</h4><p class="dish-price">250 <small>lei</small></p></div>
+    <p class="dish-description">Ciolan de porc la cuptor<br>Coaste de porc<br>Piept de pui la grătar<br>Pulpe de pui la cuptor<br>Iahnie de fasole<br>Cartofi aurii<br>Murături asortate<br>Sos barbecue și sos de usturoi</p>
+    <p class="dish-detail">4 persoane · 3.300 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Platou de iarnă</h4><p class="dish-price">150 <small>lei</small></p></div>
+    <p class="dish-description">Carne la garniță<br>Cârnăciori în untură<br>Sarmale<br>Mămăligă</p>
+    <p class="dish-detail">4 persoane · 1.500 g</p>
+  </div></article></div>
+    </section><section class="menu-section" id="deserturi" aria-labelledby="deserturi-title" tabindex="-1">
+      <h3 id="deserturi-title">Deserturi</h3>
+
+  <div class="dish-grid"><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Papanași cu dulceață de afine și smântână</h4><p class="dish-price">15 <small>lei</small></p></div>
+
+    <p class="dish-detail">250 g</p>
+  </div></article><article class="dish"><div class="dish-copy">
+    <div class="dish-title"><h4>Desertul casei</h4></div>
+    <p class="dish-description">Lămâie și zmeură.</p>
+
+  </div></article></div>
+    </section>
   </section>
       <section class="restaurant-story wrap">
         <img class="" src="../assets/site/restaurant-story-tochitura.webp" alt="Tochitură cu mămăligă, pâine proaspătă și tacâmuri pe o masă de lemn" loading="lazy" decoding="async">
@@ -148,7 +177,7 @@
         <img class="occasion-wordmark" src="../assets/site/restaurant-wordmark.svg" alt="AVA" loading="lazy" decoding="async">
         <div><p class="kicker">Ocazii mici. Mese frumoase.</p><h2>La masă, cu toți ai tăi.</h2><p>Pentru un prânz tihnit sau o întâlnire în familie, îți păstrăm un loc.</p></div>
         <div class="action-stack">
-          <a class="pill pill--wine" href="#contact">Rezervă o masă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
+          <a class="pill pill--wine" href="tel:+40734229229">Rezervă o masă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
           <a class="text-link" href="#meniul-zilei">Meniul zilei, la pachet ↗</a>
         </div>
       </section>
@@ -175,7 +204,7 @@
 
         <div class="footer-head">
           <h2>Hai să ne vedem.</h2>
-          <a class="footer-direction" href="https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia" aria-label="Găsește Brebu pe hartă"><img class="icon" src="../assets/site/home-footer-arrow.svg" alt="" aria-hidden="true"></a>
+          <a class="footer-direction" href="https://maps.app.goo.gl/gPSRSJkumgxwuME99" aria-label="Găsește AVA Brebu pe Google Maps"><img class="icon" src="../assets/site/home-footer-arrow.svg" alt="" aria-hidden="true"></a>
         </div>
         <div class="footer-columns">
           <a class="footer-brand" href="../" aria-label="AVA Brebu, acasă">
@@ -186,12 +215,9 @@
             <a href="../pizzeria/">Pizzeria</a><a href="../restaurant/">Restaurant</a><a href="../casa/">Casa</a>
           </nav>
           <div class="footer-links">
-            <p class="kicker">Planifică o vizită</p>
-            <details class="footer-contact">
-              <summary>Contact &amp; rezervări <span aria-hidden="true">↗</span></summary>
-              <div class="footer-contact-copy"><p>Brebu, Caraș-Severin</p><p class="footer-note">Detaliile de rezervare vor fi publicate aici.</p></div>
-            </details>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia">Cum ajungi la noi <span aria-hidden="true">↗</span></a>
+            <p class="kicker">Contact &amp; rezervări</p>
+            <a href="tel:+40734229229">+40 734 229 229</a>
+            <a href="https://maps.app.goo.gl/gPSRSJkumgxwuME99">Brebu, Caraș-Severin <span aria-hidden="true">↗</span></a>
             <a href="../restaurant/#meniul-zilei">Meniul zilei <span aria-hidden="true">↗</span></a>
           </div>
           <div class="footer-links">
