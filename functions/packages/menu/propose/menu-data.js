@@ -2,7 +2,7 @@ const { createHash } = require('node:crypto');
 
 const categories = {
   pizzeria: ['Pizza 34 cm', 'Pizza 48 cm', 'Extra pizza', 'Burgeri', 'Paste', 'Salate', 'Deserturi', 'Băuturi'],
-  restaurant: ['Feluri principale', 'Ciorbe', 'Garnituri', 'Deserturi', 'Băuturi'],
+  restaurant: ['Supe și ciorbe', 'Specialități la cuptor', 'Preparate tradiționale', 'Platouri', 'Deserturi'],
   daily: [],
 };
 
@@ -69,12 +69,15 @@ function validateProposal(input, current) {
     remaining.delete(raw.id);
     const name = text(raw.name, 'Denumirea', 160);
     const pizzeria = raw.section === 'pizzeria';
-    const pricePending = pizzeria && raw.price === null;
+    const restaurant = raw.section === 'restaurant';
+    const pricePending = raw.price === null && (pizzeria || (restaurant && before?.price === null));
     requireValue(pricePending || (Number.isFinite(raw.price) && raw.price >= 0 && raw.price <= 100_000
       && Math.abs(raw.price * 100 - Math.round(raw.price * 100)) < .000001), 'Verifică prețurile. Folosește cel mult două zecimale.');
 
-    if (raw.section === 'daily') {
+    if (raw.section === 'daily' || (restaurant && raw.servings != null)) {
       requireValue(Number.isInteger(raw.servings) && raw.servings > 0 && raw.servings <= 100, 'Verifică numărul de porții.');
+    }
+    if (raw.section === 'daily') {
       requireValue(Array.isArray(raw.courses) && raw.courses.length === 3, 'O variantă trebuie să aibă trei feluri.');
       const courses = raw.courses.map((course) => {
         requireValue(Array.isArray(course) && course.length === 2, 'Verifică felurile din meniul zilei.');
@@ -87,13 +90,22 @@ function validateProposal(input, current) {
     }
 
     const legacyPizza = pizzeria && before?.category === 'Pizza' && raw.category === 'Pizza';
-    requireValue(legacyPizza || categories[raw.section].includes(raw.category), 'Un preparat are o categorie invalidă.');
+    const legacyRestaurant = restaurant && before?.category === raw.category
+      && ['Feluri principale', 'Ciorbe', 'Garnituri', 'Băuturi'].includes(raw.category);
+    requireValue(legacyPizza || legacyRestaurant || categories[raw.section].includes(raw.category), 'Un preparat are o categorie invalidă.');
+    const optionalWeight = pizzeria || raw.volume != null || (before?.weight === null && before.volume == null);
     const item = {
       id: raw.id, section: raw.section, name, price: raw.price,
       description: text(raw.description, 'Descrierea', 420, true),
-      weight: pizzeria && raw.weight == null ? null : weight(raw.weight), category: raw.category, active: raw.active,
+      weight: optionalWeight && raw.weight == null ? null : weight(raw.weight), category: raw.category, active: raw.active,
     };
-    if (pizzeria && raw.volume != null) item.volume = weight(raw.volume);
+    if (raw.volume != null) item.volume = weight(raw.volume);
+    if (restaurant && raw.sideWeights != null) {
+      requireValue(Array.isArray(raw.sideWeights) && raw.sideWeights.length > 0 && raw.sideWeights.length <= 10,
+        'Verifică gramajele garniturilor.');
+      item.sideWeights = raw.sideWeights.map(weight);
+    }
+    if (restaurant && raw.servings != null) item.servings = raw.servings;
     if (before?.note) item.note = before.note;
     if (raw.photo) {
       item.photo = before?.photo === raw.photo && /^[a-z0-9-]+\.webp$/.test(raw.photo) ? before.photo : photoFile(raw.photo, photos);

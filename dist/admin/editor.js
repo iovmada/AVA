@@ -37,6 +37,7 @@ const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
 const normalized = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const numberFormat = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 });
 const amount = (value, unit) => value == null ? '—' : `${numberFormat.format(value)} ${unit}`;
+const sides = item => item.sideWeights?.map(value => amount(value, 'g')).join(' / ');
 
 function changedItems() {
   const previous = new Map(menu.map((item) => [item.id, item]));
@@ -55,7 +56,7 @@ function updateStatus() {
 
 function numberInput(item, field, unit, label) {
   const price = field === 'price';
-  const optional = item.section === 'pizzeria';
+  const optional = item.section === 'pizzeria' || (item.section === 'restaurant' && item[field] == null);
   return `<label class="number-field">
     <input type="number" inputmode="${price ? 'decimal' : 'numeric'}" min="${price ? '0' : '1'}" step="${price ? '0.01' : '1'}" data-field="${field}" value="${safe(item[field])}" aria-label="${label} pentru ${safe(item.name)}"${optional ? '' : ' required'}>
     <span aria-hidden="true">${unit}</span>
@@ -64,8 +65,10 @@ function numberInput(item, field, unit, label) {
 
 function itemRow(item) {
   const daily = item.section === 'daily';
+  const byVolume = item.section === 'restaurant' && item.volume && !item.weight;
   const subtitle = daily ? item.courses.map(([name]) => name).join(' · ')
-    : [item.description, item.volume && amount(item.volume, 'ml')].filter(Boolean).join(' · ');
+    : [item.description, !byVolume && item.volume && amount(item.volume, 'ml'), sides(item),
+      item.servings && amount(item.servings, 'pers.')].filter(Boolean).join(' · ');
   return `<tr data-id="${safe(item.id)}">
     <td class="dish-cell">
       <div class="editor-dish">
@@ -75,7 +78,8 @@ function itemRow(item) {
     </td>
     <td class="category-cell"><span class="category-tag">${daily ? 'Prânz' : safe(item.category)}</span></td>
     <td class="price-cell"><span class="mobile-field">Preț</span>${numberInput(item, 'price', 'lei', 'Preț în lei')}</td>
-    <td class="weight-cell"><span class="mobile-field">${daily ? 'Porții' : 'Gramaj'}</span>${daily ? numberInput(item, 'servings', '', 'Număr de porții') : numberInput(item, 'weight', 'g', 'Gramaj în grame')}</td>
+    <td class="weight-cell"><span class="mobile-field">${daily ? 'Porții' : byVolume ? 'Volum' : 'Gramaj'}</span>${daily ? numberInput(item, 'servings', '', 'Număr de porții')
+      : byVolume ? numberInput(item, 'volume', 'ml', 'Volum în mililitri') : numberInput(item, 'weight', 'g', 'Gramaj în grame')}</td>
     <td class="visibility-cell">
       <button type="button" role="switch" aria-checked="${item.active}" aria-label="Vizibil în meniu: ${safe(item.name)}" class="visibility-button" data-action="toggle">
         <span class="switch-track" aria-hidden="true"></span><span data-visibility>${item.active ? 'Vizibil' : 'Ascuns'}</span>
@@ -133,20 +137,25 @@ function openItem(item) {
   editedItem = item;
   editedPhoto = item?.photo;
   const daily = section === 'daily';
-  const pizzeria = section === 'pizzeria';
+  const restaurant = section === 'restaurant';
   const creating = !item;
   const availableCategories = item && !categories[section].includes(item.category)
     ? [item.category, ...categories[section]] : categories[section];
   $('#item-dialog-title').textContent = creating ? sections[section].add : daily ? 'Editează varianta' : 'Editează preparatul';
   const generalInputs = `${field('name', daily ? 'Numele variantei' : 'Denumire', item?.name)}
-    ${field('price', 'Preț (lei)', item?.price, 'number', '0.01', !pizzeria)}`;
+    ${field('price', 'Preț (lei)', item?.price, 'number', '0.01', daily || (restaurant && item?.price !== null))}`;
   const details = daily
     ? `${field('servings', 'Număr de porții', item?.servings ?? 1, 'number')}
        ${field('breadWeight', 'Pâine inclusă (g)', item?.breadWeight ?? 50, 'number')}
        ${courseLabels.map((label, index) => `${field(`course-${index}`, label, item?.courses[index][0])}
          ${field(`weight-${index}`, `${label} (g)`, item?.courses[index][1], 'number')}`).join('')}`
-    : `${field('weight', 'Gramaj (g)', item?.weight, 'number', '1', !pizzeria)}
-       ${pizzeria ? field('volume', 'Volum (ml)', item?.volume, 'number', '1', false) : ''}
+    : `${field('weight', 'Gramaj (g)', item?.weight, 'number', '1', false)}
+       ${field('volume', 'Volum (ml)', item?.volume, 'number', '1', false)}
+       ${restaurant ? `${field('servings', 'Număr de persoane', item?.servings, 'number', '1', false)}
+         <label>Garnituri (g, separate prin /)
+           <input name="sideWeights" value="${safe(item?.sideWeights?.join(' / '))}" placeholder="40 / 10 / 100"
+             pattern="[1-9][0-9]{0,4}( */ *[1-9][0-9]{0,4}){0,9}" title="Separă gramajele prin /">
+         </label>` : ''}
        <label>Categorie<select name="category">${availableCategories.map((category) =>
          `<option${category === (item?.category ?? filter.value) ? ' selected' : ''}>${safe(category)}</option>`).join('')}</select></label>
        <label class="field-wide">Descriere<textarea name="description" rows="3" maxlength="420">${safe(item?.description)}</textarea></label>`;
@@ -160,6 +169,14 @@ function openItem(item) {
       </div>
     </div>` : '');
   showPhoto();
+  if (restaurant) {
+    itemForm.elements.servings.max = 100;
+    const needsPortion = creating || item.weight != null || item.volume != null;
+    const { weight, volume } = itemForm.elements;
+    const updateWeight = () => { weight.required = needsPortion && !volume.value; };
+    volume.addEventListener('input', updateWeight);
+    updateWeight();
+  }
   itemForm.querySelector('[type="submit"]').textContent = creating ? sections[section].add : 'Aplică modificările';
   itemDialog.showModal();
   itemForm.elements.namedItem('name').focus();
@@ -209,7 +226,8 @@ function describeChange(item, before) {
   if (before.price !== item.price) differences.push(`Preț: ${amount(before.price, 'lei')} → ${amount(item.price, 'lei')}`);
   if (before.weight !== item.weight) differences.push(`Gramaj: ${amount(before.weight, 'g')} → ${amount(item.weight, 'g')}`);
   if (before.volume !== item.volume) differences.push(`Volum: ${amount(before.volume, 'ml')} → ${amount(item.volume, 'ml')}`);
-  if (before.servings !== item.servings) differences.push(`Porții: ${before.servings} → ${item.servings}`);
+  if (before.servings !== item.servings) differences.push(`${item.section === 'daily' ? 'Porții' : 'Persoane'}: ${before.servings ?? '—'} → ${item.servings ?? '—'}`);
+  if (sides(before) !== sides(item)) differences.push(`Garnituri: ${sides(before) ?? '—'} → ${sides(item) ?? '—'}`);
   if (before.name !== item.name) differences.push(`Denumire: ${before.name} → ${item.name}`);
   if (before.category !== item.category) differences.push(`Categorie: ${before.category} → ${item.category}`);
   if (before.description !== item.description) differences.push('Descriere actualizată');
@@ -280,10 +298,14 @@ itemForm.addEventListener('submit', (event) => {
     });
   } else {
     Object.assign(item, { category: value('category'), description: value('description'), weight: numeric('weight') });
-    if (section === 'pizzeria') {
-      const volume = numeric('volume');
-      if (volume == null) delete item.volume;
-      else item.volume = volume;
+    const volume = numeric('volume');
+    if (volume == null) delete item.volume;
+    else item.volume = volume;
+    if (section === 'restaurant') {
+      if (value('sideWeights')) item.sideWeights = value('sideWeights').split('/').map(Number);
+      else delete item.sideWeights;
+      if (value('servings')) item.servings = numeric('servings');
+      else delete item.servings;
     }
     if (editedPhoto) item.photo = editedPhoto;
     else delete item.photo;

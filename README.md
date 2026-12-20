@@ -18,6 +18,10 @@ Open http://127.0.0.1:4173. Set `PORT` to use a different port.
 
 The templates and menu data live in `site/`. Run `npm run build` after editing them to regenerate the HTML in `dist/`. CSS, browser JavaScript, fonts and images live directly in `dist/`.
 
+## Table menus
+
+The two QR codes point to `https://www.ava-brebu.ro/meniu/pizzeria/` and `https://www.ava-brebu.ro/meniu/restaurant/`. Keep these paths available for printed codes. Both pages use the active entries from `site/menu.json`. The Restaurant page also includes active daily menus. The table pages link only to each other and their own categories.
+
 ## Hosting
 
 Publish `dist/` as a static site. GitHub's protected `main` branch feeds the production DigitalOcean app at https://www.ava-brebu.ro. It contains the homepage, pizzeria, restaurant and accommodation pages.

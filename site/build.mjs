@@ -1,11 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { casaPage, homePage, pizzaPage, restaurantPage } from './pages.mjs';
+import { casaPage, homePage, pizzaPage, restaurantPage, tableMenuPage } from './pages.mjs';
 import { adminPage } from './admin.mjs';
 
 const pages = [
   ['', homePage],
   ['pizzeria/', pizzaPage],
   ['restaurant/', restaurantPage],
+  ['meniu/pizzeria/', () => tableMenuPage('pizzeria')],
+  ['meniu/restaurant/', () => tableMenuPage('restaurant')],
   ['casa/', casaPage],
   ['admin/', adminPage],
 ];

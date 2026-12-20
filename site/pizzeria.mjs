@@ -22,15 +22,15 @@ export function pizzaPage(menu, categories) {
           <p>Pizza coaptă pe vatră, cu lemn de fag.<br>Aluat răbdător, ingrediente bune și încă un motiv să strângi oamenii în jurul mesei.</p>
           <div class="actions">
             ${ui.button('Descoperă meniul', '#meniu', 'gold', 'pizza-hero-arrow.svg')}
-            <a class="text-link" href="#contact">La pachet ↗</a>
+            <a class="text-link" href="${ui.diningCall}">La pachet ↗</a>
           </div>
         </div>
       </section>
       <section class="action-band wrap">
         <div><p class="kicker">La noi sau la tine?</p><h2>Aceeași poftă bună.</h2><p>Rezervă o masă pentru ai tăi sau ia bucuria la pachet.</p></div>
         <div class="action-stack">
-          ${ui.button('Rezervă o masă', '#contact', 'wine', 'home-reserve-arrow.svg')}
-          ${ui.button('Comandă la pachet', '#contact', 'outline', 'casa-header-arrow.svg')}
+          ${ui.button('Rezervă o masă', ui.diningCall, 'wine', 'home-reserve-arrow.svg')}
+          ${ui.button('Comandă la pachet', ui.diningCall, 'outline', 'casa-header-arrow.svg')}
         </div>
       </section>
       ${menuPanel(ui, {

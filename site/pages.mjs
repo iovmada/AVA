@@ -1,6 +1,6 @@
 import { stories } from './stories.mjs';
 import { pizzaPage as renderPizzaPage } from './pizzeria.mjs';
-import { escapeHtml, layoutFor, menuPanel } from './shared.mjs';
+import { escapeHtml, layoutFor, menuGroup } from './shared.mjs';
 import { categories, menu } from './menu.mjs';
 
 
@@ -26,7 +26,7 @@ export function homePage() {
       <section class="home-intro" aria-labelledby="home-title">
         <h1 class="sr-only" id="home-title">AVA Brebu</h1>
         <img class="home-brand" src="${ui.asset('home-masthead-logo.svg')}" alt="AVA Brebu" width="162" height="161">
-        ${button('Rezervă o masă', '#contact', 'light-outline', 'home-reserve-arrow.svg')}
+        ${button('Rezervă o masă', ui.diningCall, 'light-outline', 'home-reserve-arrow.svg')}
         <div class="entry-grid">
           ${card({ href: 'pizzeria/', title: 'Pizzeria', caption: 'Aluat bun. Foc viu. Încă o felie.', label: 'Descoperă pizzeria', image: 'home-pizza.webp', kind: 'pizza' })}
           ${card({ href: 'restaurant/', title: 'Restaurant', caption: 'Bucate bănățene. Oameni la masă.', label: 'Descoperă restaurantul', image: 'home-dining.webp', kind: 'restaurant' })}
@@ -75,13 +75,14 @@ const dailyCourseLabels = [
   ['Alături', 'course-side.svg'],
 ];
 
-function dailyPanel(ui) {
-  const dailyMenu = menu.filter(({ section, active }) => section === 'daily' && active);
+const dailyMenu = menu.filter(({ section, active }) => section === 'daily' && active);
+
+function dailyPanel(ui, table = false) {
   const weightLabel = (grams) => `<span class="daily-weight">${grams}&nbsp;g</span>`;
   return `<section class="daily-panel wrap" id="meniul-zilei" aria-labelledby="daily-title" style="--menu-texture: url('${ui.asset('restaurant-daily-texture.webp')}')">
     <header class="panel-head">
-      <p class="kicker">Meniul zilei / O pauză cum se cuvine</p>
-      <h2 id="daily-title">Prânzul are gust la meniul zilei</h2>
+      ${table ? '' : '<p class="kicker">Meniul zilei / O pauză cum se cuvine</p>'}
+      <h2 id="daily-title">${table ? 'Meniul zilei' : 'Prânzul are gust la meniul zilei'}</h2>
       <p>Luni – Vineri / 12:00 – 16:00</p>
     </header>
     <div class="daily-grid">
@@ -100,11 +101,95 @@ function dailyPanel(ui) {
       </article>`).join('') || '<p>Meniul zilei va fi disponibil în curând.</p>'}
     </div>
     <p class="daily-portion-note">Gramajele și porțiile sunt orientative.</p>
-    <div class="daily-footer">
+    ${table ? '' : `<div class="daily-footer">
       <div><h3>Veniți mai mulți? Vă facem loc.</h3><p>Pentru grupuri și mese în familie, pregătim totul din timp.</p></div>
-      ${ui.button('Contactează-ne', '#contact', 'cream', 'restaurant-daily-arrow.svg')}
-    </div>
+      ${ui.button('Contactează-ne', ui.diningCall, 'cream', 'restaurant-daily-arrow.svg')}
+    </div>`}
   </section>`;
+}
+
+function menuSections(section) {
+  const dishes = menu.filter(item => item.section === section && item.active);
+  return categories[section].map(category => ({
+    id: category.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ +/g, '-'),
+    label: escapeHtml(category),
+    entries: dishes.filter(item => item.category === category),
+  })).filter(group => group.entries.length);
+}
+
+function categoryNavigation(groups) {
+  return `<label class="menu-category-picker">
+      <span class="sr-only">Mergi la categorie</span>
+      <select data-menu-jump>
+        <option value="">Mergi la categorie</option>
+        ${groups.map(({ id, label }) => `<option value="${id}">${label}</option>`).join('')}
+      </select>
+    </label>
+    <nav class="menu-filters" aria-label="Categorii de meniu">
+      ${groups.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('')}
+    </nav>`;
+}
+
+function restaurantMenu(ui) {
+  const groups = menuSections('restaurant');
+  if (!groups.length) return '';
+
+  return `<section id="meniu" class="menu-panel wrap menu-panel--green menu-panel--mobile-select" aria-labelledby="menu-title" style="--menu-texture: url('${ui.asset('restaurant-menu-texture.webp')}')">
+    <header class="panel-head">
+      <p class="kicker">À la carte / Rețete cu rost</p>
+      <h2 id="menu-title">Din bucătăria noastră.</h2>
+    </header>
+    ${categoryNavigation(groups)}
+    ${groups.map(({ id, label, entries }) => `<section class="menu-section" id="${id}" aria-labelledby="${id}-title" tabindex="-1">
+      <h3 id="${id}-title">${label}</h3>
+      ${menuGroup(ui, entries, 'h4')}
+    </section>`).join('')}
+  </section>`;
+}
+
+export function tableMenuPage(section) {
+  const ui = layoutFor(section, '../../');
+  const restaurant = section === 'restaurant';
+  const name = restaurant ? 'Restaurant' : 'Pizzeria';
+  const groups = menuSections(section);
+  const withDaily = restaurant && dailyMenu.length > 0;
+  const links = withDaily ? [...groups, { id: 'meniul-zilei', label: 'Meniul zilei' }] : groups;
+  return `<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Meniu ${name} • AVA Brebu</title>
+  <link rel="icon" href="${ui.asset('pizza-header-logo.svg')}" type="image/svg+xml">
+  <link rel="stylesheet" href="${ui.base}styles.css">
+  <link rel="stylesheet" href="${ui.base}table-menu.css">
+  <script src="${ui.base}site.js" defer></script>
+</head>
+<body class="table-menu table-menu--${section}">
+  <header class="table-header">
+    <div class="table-bar wrap">
+      <img src="${ui.asset('pizza-header-logo.svg')}" width="54" height="54" alt="AVA Brebu">
+      <nav class="table-switch" aria-label="Alege meniul">
+        <a href="../pizzeria/"${restaurant ? '' : ' aria-current="page"'}>Pizzeria</a>
+        <a href="../restaurant/"${restaurant ? ' aria-current="page"' : ''}>Restaurant</a>
+      </nav>
+    </div>
+    <div class="table-categories menu-panel--mobile-select">
+      ${categoryNavigation(links)}
+    </div>
+  </header>
+  <main class="wrap${restaurant ? ' menu-panel--green' : ''}">
+    <h1 class="sr-only">Meniu ${name}</h1>
+    ${groups.map(({ id, label, entries }) => `<section class="menu-section" id="${id}" aria-labelledby="${id}-title" tabindex="-1">
+      <h2 id="${id}-title">${label}</h2>
+      ${menuGroup(ui, entries)}
+    </section>`).join('')}
+    ${withDaily ? dailyPanel(ui, true) : ''}
+    ${links.length ? '' : '<p>Meniul va fi disponibil în curând.</p>'}
+  </main>
+</body>
+</html>`;
 }
 
 export function restaurantPage() {
@@ -114,22 +199,24 @@ export function restaurantPage() {
     description: 'Bucate bănățene, rețete de familie și loc pentru toți ai tăi la restaurantul AVA Brebu.',
     content: `
       <section class="restaurant-hero wrap" aria-labelledby="restaurant-title">
-        <div>
+        <picture>
+          <source media="(max-width: 500px)" srcset="${ui.base}assets/restaurant-hero-room-mobile.webp">
+          <img class="restaurant-hero-photo" src="${ui.base}assets/restaurant-hero-room-2020.webp"
+            srcset="${ui.base}assets/restaurant-hero-room-1280.webp 1280w, ${ui.base}assets/restaurant-hero-room-2020.webp 2020w"
+            sizes="(min-width: 1440px) 1312px, 92vw" alt="Sală de restaurant luminată cald, cu mese pregătite și oameni în mișcare"
+            width="2020" height="778" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="restaurant-hero-copy">
           <h1 id="restaurant-title">Gustul care<br>ne aduce<br>împreună.</h1>
           <p>Rețete de familie, bucate făcute cu grijă și loc pentru toți ai tăi. La noi, o masă bună se întinde mereu la povești.</p>
           <div class="actions">
-            ${ui.button('Vezi meniul zilei', '#meniul-zilei', 'green', 'restaurant-hero-arrow.svg')}
-            <a class="text-link" href="#contact">Rezervă o masă ↗</a>
+            ${ui.button('Vezi meniul zilei', '#meniul-zilei', 'gold', 'pizza-hero-arrow.svg')}
+            <a class="text-link" href="${ui.diningCall}">Rezervă o masă ↗</a>
           </div>
         </div>
-        ${ui.photo('restaurant-hero-ciolan.webp', 'Ciolan de porc crocant cu cartofi rumeniți', 'restaurant-hero-photo', true)}
       </section>
       ${dailyPanel(ui)}
-      ${menuPanel(ui, {
-        title: 'Din bucătăria noastră.', caption: 'À la carte / Rețete cu rost',
-        categories: categories.restaurant, items: menu.filter(({ section, active }) => section === 'restaurant' && active),
-        texture: 'restaurant-menu-texture.webp', tone: 'green',
-      })}
+      ${restaurantMenu(ui)}
       <section class="restaurant-story wrap">
         ${ui.photo('restaurant-story-tochitura.webp', 'Tochitură cu mămăligă, pâine proaspătă și tacâmuri pe o masă de lemn')}
         <div><p class="kicker">Lasă graba la ușă.</p><h2>Mai mult decât<br>o masă bună.</h2>
@@ -139,7 +226,7 @@ export function restaurantPage() {
         ${ui.photo('restaurant-wordmark.svg', 'AVA', 'occasion-wordmark')}
         <div><p class="kicker">Ocazii mici. Mese frumoase.</p><h2>La masă, cu toți ai tăi.</h2><p>Pentru un prânz tihnit sau o întâlnire în familie, îți păstrăm un loc.</p></div>
         <div class="action-stack">
-          ${ui.button('Rezervă o masă', '#contact', 'wine', 'home-reserve-arrow.svg')}
+          ${ui.button('Rezervă o masă', ui.diningCall, 'wine', 'home-reserve-arrow.svg')}
           <a class="text-link" href="#meniul-zilei">Meniul zilei, la pachet ↗</a>
         </div>
       </section>
