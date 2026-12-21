@@ -3,6 +3,7 @@ const diningCall = `tel:${diningPhone.replaceAll(' ', '')}`;
 const diningMap = 'https://maps.app.goo.gl/gPSRSJkumgxwuME99';
 const casaMap = 'https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia';
 export const casaEnabled = false;
+export const siteOrigin = 'https://www.ava-brebu.ro';
 const destinations = [
   ['pizzeria/', 'Pizzeria'],
   ['restaurant/', 'Restaurant'],
@@ -136,6 +137,7 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <title>${title}</title>
+  <link rel="canonical" href="${siteOrigin}/${page === 'home' ? '' : page + '/'}">
   <link rel="icon" href="${base}assets/ava-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${base}styles.css">
   ${page === 'pizzeria' || page === 'restaurant' ? `<script src="${base}site.js" defer></script>` : ''}
