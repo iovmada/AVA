@@ -40,7 +40,6 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
   function deliverySection(table = false) {
     return `<section class="action-band delivery${table ? '' : ' wrap'}" id="livrare" aria-labelledby="delivery-title">
         <div>
-          <p class="kicker">Livrare și ridicare</p>
           <h2 id="delivery-title">Livrăm în Brebu și împrejurimi.</h2>
           <p>Sună pentru livrare sau ridică personal comanda de la AVA.</p>
           <div class="actions">
@@ -51,9 +50,11 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
         <table aria-label="Comanda minimă pentru livrare în localitățile din jurul Brebului">
           <thead><tr><th scope="col">Localitate</th><th scope="col">Comandă minimă</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Valeadeni, Apadia</th><td>100 lei</td></tr>
-            <tr><th scope="row">Zorlențu Mare, Zorlencior, Delinești</th><td>150 lei</td></tr>
-            <tr><th scope="row">Soceni, Cornuțel</th><td>300 lei</td></tr>
+            <tr><th scope="row">Valeadeni, Zorlențu Mare</th><td>100 lei</td></tr>
+            <tr><th scope="row">Apadia</th><td>150 lei</td></tr>
+            <tr><th scope="row">Delinești, Zorlencior</th><td>200 lei</td></tr>
+            <tr><th scope="row">Soceni</th><td>250 lei</td></tr>
+            <tr><th scope="row">Cornuțel</th><td>300 lei</td></tr>
           </tbody>
         </table>
       </section>`;

@@ -222,6 +222,28 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 .delivery thead { color: var(--muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 .delivery th:last-child, .delivery td { text-align: right; padding-right: 0; }
 .delivery tbody tr { border-top: 1px solid var(--paper-line); }
+.delivery tbody th { position: relative; padding-left: 30px; }
+.delivery tbody th::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 24px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M10 22C8 19 2 14 2 9a8 8 0 0 1 16 0c0 5-6 10-8 13Z' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.delivery tbody th::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: calc(50% - 6px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d86b19;
+}
 .delivery td { color: var(--wine); font: 400 1.65rem/1.1 var(--serif); white-space: nowrap; }
 @media (max-width: 860px) {
   .delivery { grid-template-columns: 1fr; }
