@@ -23,6 +23,11 @@
 }
 
 .table-menu .wrap { max-width: 1080px; }
+.table-menu .delivery { margin-top: 40px; border-block: 1px solid var(--light-line); }
+.table-menu .delivery :is(h2, td) { color: var(--gold); }
+.table-menu .delivery :is(p, thead) { color: var(--cream); }
+.table-menu .delivery tbody tr { border-color: var(--light-line); }
+.table-menu .delivery .pill { background: transparent; color: var(--cream); border-color: currentColor; }
 .table-header { position: sticky; top: 0; z-index: 1; background: var(--cream); }
 .table-bar { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 32px); padding-block: 12px; }
 .table-switch {

@@ -4,8 +4,8 @@ import { layoutFor, menuPanel } from './shared.mjs';
 export function pizzaPage(menu, categories) {
   const ui = layoutFor('pizzeria');
   return ui.document({
-    title: 'Pizzeria AVA • Din foc. Cu drag.',
-    description: 'Descoperă pizzeria AVA din Brebu și meniul de pizza coaptă pe vatră.',
+    title: 'Pizzeria AVA • Felie cu felie.',
+    description: 'Descoperă meniul Pizzeriei AVA din Brebu. Alege pizza de 34 sau 48 cm, la masă sau la pachet.',
     content: `
       <section class="pizza-hero wrap" aria-labelledby="pizzeria-title">
         <picture>
@@ -17,30 +17,31 @@ export function pizzaPage(menu, categories) {
             sizes="(min-width: 1440px) 1312px, 92vw" alt="" fetchpriority="high" decoding="async">
         </picture>
         <div class="pizza-hero-copy">
-          <p class="kicker">Făină. Apă. Foc. Și un pic de suflet.</p>
-          <h1 id="pizzeria-title">Din foc.<br><em>Cu drag.</em></h1>
-          <p>Pizza coaptă pe vatră, cu lemn de fag.<br>Aluat răbdător, ingrediente bune și încă un motiv să strângi oamenii în jurul mesei.</p>
+          <p class="kicker">Pizzeria AVA · Brebu</p>
+          <h1 id="pizzeria-title">Felie cu<br><em>felie.</em></h1>
+          <p>Margherita, Diavola sau poate o pizza AVA? Alege una de 34 cm pentru tine sau împarte una de 48 cm cu ai tăi.</p>
           <div class="actions">
             ${ui.button('Descoperă meniul', '#meniu', 'gold', 'pizza-hero-arrow.svg')}
-            <a class="text-link" href="${ui.diningCall}">La pachet ↗</a>
+            <a class="text-link" href="#livrare">Livrare ↓</a>
           </div>
         </div>
       </section>
-      <section class="action-band wrap">
-        <div><p class="kicker">La noi sau la tine?</p><h2>Aceeași poftă bună.</h2><p>Rezervă o masă pentru ai tăi sau ia bucuria la pachet.</p></div>
-        <div class="action-stack">
-          ${ui.button('Rezervă o masă', ui.diningCall, 'wine', 'home-reserve-arrow.svg')}
-          ${ui.button('Comandă la pachet', ui.diningCall, 'outline', 'casa-header-arrow.svg')}
-        </div>
-      </section>
+      ${ui.deliverySection()}
       ${menuPanel(ui, {
         title: 'Ce-ți face poftă?', caption: 'Alege. Împarte. Mai ia o felie.',
         categories: categories.pizzeria, items: menu.filter(({ section, active }) => section === 'pizzeria' && active),
         texture: 'pizza-menu-texture.webp', tone: 'wine', mobileSelect: true,
       })}
       ${ui.relatedSection('Mai rămâi puțin.', [
-        { ...stories.restaurant, label: '', title: 'Restaurantul nostru' },
-        { ...stories.casa, label: '', title: 'Cazare', image: 'home-dining.webp', description: stories.restaurant.description },
+        {
+          href: stories.restaurant.href, title: 'Restaurantul nostru',
+          imageSrc: `${ui.base}assets/restaurant-hero-room-mobile.webp`,
+          description: 'La prânz cu prietenii sau duminica în familie, te așteptăm la masă în Brebu.',
+        },
+        {
+          href: `${stories.restaurant.href}#meniu`, title: 'Bucate bănățene', image: 'galerie-platou.webp',
+          description: 'Ți-e poftă de sarmale cu mămăligă, smântână și ardei iute? Descoperă meniul restaurantului.',
+        },
       ], { seal: 'pizza-seal.svg' })}`,
   });
 }

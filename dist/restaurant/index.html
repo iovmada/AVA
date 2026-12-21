@@ -18,7 +18,7 @@
   <a class="skip-link" href="#continut">Mergi la conținut</a>
   <header class="page-header">
       <div class="page-header-inner wrap">
-        <nav class="page-nav" aria-label="Navigare principală"><a href="../pizzeria/">Pizzeria</a><a href="../restaurant/" aria-current="page">Restaurant</a><a href="../casa/">Casa</a></nav>
+        <nav class="page-nav" aria-label="Navigare principală"><a href="../pizzeria/">Pizzeria</a><a href="../restaurant/" aria-current="page">Restaurant</a><a href="#livrare">Livrare</a></nav>
         <a class="page-brand" href="../" aria-label="AVA Brebu, acasă"><img src="../assets/site/restaurant-header-logo.svg" width="127" height="127" alt=""></a>
         <div class="page-reserve"><a class="pill pill--green" href="tel:+40734229229">Rezervă<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a></div>
       </div>
@@ -83,6 +83,25 @@
       <a class="pill pill--cream" href="tel:+40734229229">Contactează-ne<img class="icon" src="../assets/site/restaurant-daily-arrow.svg" alt="" aria-hidden="true"></a>
     </div>
   </section>
+      <section class="action-band delivery wrap" id="livrare" aria-labelledby="delivery-title">
+        <div>
+          <p class="kicker">Livrare și ridicare</p>
+          <h2 id="delivery-title">Livrăm în Brebu și împrejurimi.</h2>
+          <p>Sună pentru livrare sau ridică personal comanda de la AVA.</p>
+          <div class="actions">
+            <a class="pill pill--wine" href="tel:+40734229229">+40 734 229 229<img class="icon" src="../assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
+
+          </div>
+        </div>
+        <table aria-label="Comanda minimă pentru livrare în localitățile din jurul Brebului">
+          <thead><tr><th scope="col">Localitate</th><th scope="col">Comandă minimă</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Valeadeni, Apadia</th><td>100 lei</td></tr>
+            <tr><th scope="row">Zorlențu Mare, Zorlencior, Delinești</th><td>150 lei</td></tr>
+            <tr><th scope="row">Soceni, Cornuțel</th><td>300 lei</td></tr>
+          </tbody>
+        </table>
+      </section>
       <section id="meniu" class="menu-panel wrap menu-panel--green menu-panel--mobile-select" aria-labelledby="menu-title" style="--menu-texture: url('../assets/site/restaurant-menu-texture.webp')">
     <header class="panel-head">
       <p class="kicker">À la carte / Rețete cu rost</p>
@@ -173,6 +192,38 @@
         <div><p class="kicker">Lasă graba la ușă.</p><h2>Mai mult decât<br>o masă bună.</h2>
         <p>Un prânz între prieteni sau o duminică în familie. La Ava, ne plac mesele care adună oamenii și poveștile care mai cer încă o cafea. Așază-te. Ești de-al casei.</p></div>
       </section>
+      <section class="kitchen-gallery wrap" id="galerie" aria-labelledby="gallery-title">
+    <h2 class="kicker" id="gallery-title">Din bucătăria AVA</h2>
+    <div class="gallery-grid">
+      <a href="../assets/site/galerie-bucatarie.webp" aria-label="Mărește fotografia – Bucătăreasă în bucătăria AVA">
+        <img src="../assets/site/galerie-bucatarie-640.webp" alt="Bucătăreasă în bucătăria AVA" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="../assets/site/galerie-bucatarie-640.webp 640w, ../assets/site/galerie-bucatarie.webp 1448w">
+      </a><a href="../assets/site/galerie-paine.webp" aria-label="Mărește fotografia – Coșuri cu pâinea casei">
+        <img src="../assets/site/galerie-paine-640.webp" alt="Coșuri cu pâinea casei" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="../assets/site/galerie-paine-640.webp 640w, ../assets/site/galerie-paine.webp 1086w">
+      </a><a href="../assets/site/galerie-platou.webp" aria-label="Mărește fotografia – Platou cu sarmale, cârnăciori și mămăligă">
+        <img src="../assets/site/galerie-platou-640.webp" alt="Platou cu sarmale, cârnăciori și mămăligă" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="../assets/site/galerie-platou-640.webp 640w, ../assets/site/galerie-platou.webp 1600w">
+      </a><a href="../assets/site/galerie-desert.webp" aria-label="Mărește fotografia – Cheesecake cu citrice și cheesecake cu fructe de pădure">
+        <img src="../assets/site/galerie-desert-640.webp" alt="Cheesecake cu citrice și cheesecake cu fructe de pădure" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="../assets/site/galerie-desert-640.webp 640w, ../assets/site/galerie-desert.webp 1448w">
+      </a>
+    </div>
+    <dialog class="gallery-viewer" aria-label="Fotografii din bucătăria AVA">
+      <img alt="">
+      <div class="gallery-controls">
+        <button type="button" aria-label="Fotografia anterioară" data-step="-1">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Fotografia următoare" data-step="1">→</button>
+        <button type="button" aria-label="Închide galeria" data-close autofocus>×</button>
+      </div>
+    </dialog>
+    <script type="module" src="../gallery.js"></script>
+  </section>
       <section class="action-band action-band--occasion wrap">
         <img class="occasion-wordmark" src="../assets/site/restaurant-wordmark.svg" alt="AVA" loading="lazy" decoding="async">
         <div><p class="kicker">Ocazii mici. Mese frumoase.</p><h2>La masă, cu toți ai tăi.</h2><p>Pentru un prânz tihnit sau o întâlnire în familie, îți păstrăm un loc.</p></div>
@@ -182,21 +233,16 @@
         </div>
       </section>
       <section class="related wrap">
-      <div class="related-head"><h2>Mai rămâi puțin.</h2><p class="kicker">Descoperă și celelalte bucurii AVA</p></div>
+      <div class="related-head"><h2>Mai rămâi puțin.</h2></div>
       <div class="related-grid">
         <a class="related-card related-card--compact" href="../pizzeria/">
       <img class="related-photo" src="../assets/site/pizza-hero.webp" alt="" loading="lazy" decoding="async">
-      <div><p class="kicker">Pizzeria</p><h3>Foc viu. Poftă bună.</h3>
+      <div><p class="kicker">Pizzeria</p><h3>Felie cu felie.</h3>
       <p class="related-description">Margini rumene, ingrediente bune și bucuria de a împărți. Pizza noastră are un secret simplu: nu grăbim nimic.</p></div>
       <img class="icon" src="../assets/site/home-story-arrow.svg" alt="" aria-hidden="true">
     </a>
 
-        <a class="related-card related-card--compact" href="../casa/">
-      <img class="related-photo" src="../assets/site/home-room.webp" alt="" loading="lazy" decoding="async">
-      <div><p class="kicker">Casa</p><h3>O noapte fără grabă.</h3>
-      </div>
-      <img class="icon" src="../assets/site/home-story-arrow.svg" alt="" aria-hidden="true">
-    </a>
+
       </div>
     </section></main>
   <footer id="contact" class="site-footer site-footer--patterned">
@@ -212,7 +258,7 @@
           </a>
           <nav class="footer-links" aria-label="Explorează">
             <p class="kicker">Explorează</p>
-            <a href="../pizzeria/">Pizzeria</a><a href="../restaurant/">Restaurant</a><a href="../casa/">Casa</a>
+            <a href="../pizzeria/">Pizzeria</a><a href="../restaurant/">Restaurant</a>
           </nav>
           <div class="footer-links">
             <p class="kicker">Contact &amp; rezervări</p>
