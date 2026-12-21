@@ -1,6 +1,6 @@
 export const stories = {
   pizza: {
-    href: 'pizzeria/', label: 'Pizzeria', title: 'Foc viu. Poftă bună.', image: 'pizza-hero.webp',
+    href: 'pizzeria/', label: 'Pizzeria', title: 'Felie cu felie.', image: 'pizza-hero.webp',
     description: 'Margini rumene, ingrediente bune și bucuria de a împărți. Pizza noastră are un secret simplu: nu grăbim nimic.',
   },
   restaurant: {

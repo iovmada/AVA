@@ -2,13 +2,27 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { casaPage, homePage, pizzaPage, restaurantPage, tableMenuPage } from './pages.mjs';
 import { adminPage } from './admin.mjs';
 
+import { casaEnabled } from './shared.mjs';
+
+const redirectHome = () => `<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=../">
+  <title>AVA Brebu</title>
+</head>
+<body><a href="../">AVA Brebu</a></body>
+</html>
+`;
+
 const pages = [
   ['', homePage],
   ['pizzeria/', pizzaPage],
   ['restaurant/', restaurantPage],
   ['meniu/pizzeria/', () => tableMenuPage('pizzeria')],
   ['meniu/restaurant/', () => tableMenuPage('restaurant')],
-  ['casa/', casaPage],
+  ['casa/', casaEnabled ? casaPage : redirectHome],
   ['admin/', adminPage],
 ];
 

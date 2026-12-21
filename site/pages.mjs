@@ -1,57 +1,78 @@
 import { stories } from './stories.mjs';
 import { pizzaPage as renderPizzaPage } from './pizzeria.mjs';
-import { escapeHtml, layoutFor, menuGroup } from './shared.mjs';
+import { casaEnabled, escapeHtml, layoutFor, menuGroup } from './shared.mjs';
 import { categories, menu } from './menu.mjs';
 
-
+function kitchenGallery(ui) {
+  const photos = [
+    ['bucatarie', 'Bucătăreasă în bucătăria AVA', 1448],
+    ['paine', 'Coșuri cu pâinea casei', 1086],
+    ['platou', 'Platou cu sarmale, cârnăciori și mămăligă', 1600],
+    ['desert', 'Cheesecake cu citrice și cheesecake cu fructe de pădure', 1448],
+  ];
+  return `<section class="kitchen-gallery wrap" id="galerie" aria-labelledby="gallery-title">
+    <h2 class="kicker" id="gallery-title">Din bucătăria AVA</h2>
+    <div class="gallery-grid">
+      ${photos.map(([name, alt, width]) => `<a href="${ui.asset(`galerie-${name}.webp`)}" aria-label="Mărește fotografia – ${alt}">
+        <img src="${ui.asset(`galerie-${name}-640.webp`)}" alt="${alt}" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="${ui.asset(`galerie-${name}-640.webp`)} 640w, ${ui.asset(`galerie-${name}.webp`)} ${width}w">
+      </a>`).join('')}
+    </div>
+    <dialog class="gallery-viewer" aria-label="Fotografii din bucătăria AVA">
+      <img alt="">
+      <div class="gallery-controls">
+        <button type="button" aria-label="Fotografia anterioară" data-step="-1">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Fotografia următoare" data-step="1">→</button>
+        <button type="button" aria-label="Închide galeria" data-close autofocus>×</button>
+      </div>
+    </dialog>
+    <script type="module" src="${ui.base}gallery.js"></script>
+  </section>`;
+}
 
 export function homePage() {
   const ui = layoutFor('home');
   const { photo, icon, button, base } = ui;
-  const card = ({ href, title, caption, label, image, kind, soon }) => `<a class="entry-card entry-card--${kind}" href="${base}${href}">
-    ${photo(image, '', 'entry-photo', kind === 'pizza')}
-    <div class="entry-copy">
-      ${soon ? '<p class="entry-soon">În curând</p>' : ''}
-      <h2>${title}</h2>
-      <p>${caption}</p>
-      <div class="entry-link">${label}${icon('home-card-arrow.svg')}</div>
-    </div>
+  const card = ({ href, title, caption, label, image, kind, soon }) => `<a class="entry-card entry-card--${kind}" href="${base}${href}" aria-label="${label}">
+    <div class="home-story-photo">${image}</div>
+    <div class="home-story-title"><h2>${title}</h2>${icon('home-story-arrow.svg')}</div>
+    <p>${soon ? 'În curând · ' : ''}${caption}</p>
   </a>`;
 
   return ui.document({
-    title: 'AVA Brebu • Pizzerie, restaurant și cazare',
-    description: 'AVA Brebu, locul în care se întâlnesc pizza din cuptor, bucatele bănățene și odihna fără grabă.',
+    title: 'AVA Brebu • Pizzerie și restaurant',
+    description: 'Pizza și bucate bănățene la AVA Brebu. Descoperă meniurile și zonele de livrare.',
     withHeader: false,
     content: `
       <section class="home-intro" aria-labelledby="home-title">
         <h1 class="sr-only" id="home-title">AVA Brebu</h1>
-        <img class="home-brand" src="${ui.asset('home-masthead-logo.svg')}" alt="AVA Brebu" width="162" height="161">
-        ${button('Rezervă o masă', ui.diningCall, 'light-outline', 'home-reserve-arrow.svg')}
+        <img class="home-brand" src="${ui.asset('pizza-header-logo.svg')}" alt="AVA Brebu" width="136" height="136">
+        <div class="actions">
+          ${button('Rezervă o masă', ui.diningCall, 'wine', 'home-reserve-arrow.svg')}
+          <a class="text-link" href="#livrare">Livrare ↓</a>
+        </div>
         <div class="entry-grid">
-          ${card({ href: 'pizzeria/', title: 'Pizzeria', caption: 'Aluat bun. Foc viu. Încă o felie.', label: 'Descoperă pizzeria', image: 'home-pizza.webp', kind: 'pizza' })}
-          ${card({ href: 'restaurant/', title: 'Restaurant', caption: 'Bucate bănățene. Oameni la masă.', label: 'Descoperă restaurantul', image: 'home-dining.webp', kind: 'restaurant' })}
-          ${card({ href: 'casa/', title: 'Cazare', caption: 'Camere liniștite. Dimineți fără grabă.', label: 'Descoperă casa', image: 'home-room.webp', kind: 'stay', soon: true })}
+          ${card({
+            href: 'pizzeria/', title: 'Pizzeria', caption: 'Mai e loc de o felie?', label: 'Descoperă pizzeria', kind: 'pizza',
+            image: `<img class="entry-photo" src="${base}assets/pizza-portrait-640.webp"
+              srcset="${base}assets/pizza-portrait-640.webp 640w, ${base}assets/pizza-portrait-1200.webp 1200w"
+              sizes="(max-width: 730px) min(440px, 92vw), min(420px, 32vw)" alt="" fetchpriority="high" decoding="async">`,
+          })}
+          ${card({
+            href: 'restaurant/', title: 'Restaurant', caption: 'Bucate bănățene. Oameni la masă.', label: 'Descoperă restaurantul', kind: 'restaurant',
+            image: `<img class="entry-photo" src="${base}assets/restaurant-hero-room-mobile.webp" alt="" decoding="async">`,
+          })}
+          ${casaEnabled ? card({ href: 'casa/', title: 'Cazare', caption: 'Camere liniștite. Dimineți fără grabă.', label: 'Descoperă casa', image: photo('home-room.webp', '', 'entry-photo'), kind: 'stay', soon: true }) : ''}
         </div>
       </section>
-      <section class="home-stories" aria-labelledby="home-stories-title">
-        <div class="wrap">
-          <h2 id="home-stories-title">Fă loc bucuriei.</h2>
-          <div class="home-story-grid">
-            <a class="home-story home-story--pizza" href="./pizzeria/">
-              <div class="home-story-photo">${photo('home-pizza.webp', 'Pizza la cuptor, servită pe o masă de lemn')}</div>
-              <div class="home-story-title"><h3>Foc viu.<br>Poftă bună.</h3>${icon('home-story-arrow.svg')}</div>
-              <p>${stories.pizza.description}</p>
-            </a>
-            <a class="home-story home-story--dining" href="./restaurant/">
-              <div class="home-story-photo">${photo('home-dining.webp', 'O masă pregătită în restaurantul AVA')}</div>
-              <div class="home-story-title"><h3>Ca duminica,<br>în fiecare zi.</h3>${icon('home-story-arrow.svg')}</div>
-              <p>${stories.restaurant.description}</p>
-            </a>
-          </div>
-          ${photo('home-seal.svg', '', 'home-story-seal')}
-        </div>
-      </section>
-      <section class="home-stay" aria-labelledby="home-stay-title">
+      <div class="home-gallery">
+        ${kitchenGallery(ui)}
+        ${photo('home-seal.svg', '', 'home-story-seal')}
+      </div>
+      ${ui.deliverySection()}
+      ${casaEnabled ? `<section class="home-stay" aria-labelledby="home-stay-title">
         <div class="home-stay-copy">
           <p class="kicker">Cazare</p>
           <div>
@@ -61,7 +82,7 @@ export function homePage() {
           <a class="line-link" href="./casa/">Găsește-ți camera ${icon('home-room-arrow.svg')}</a>
         </div>
         ${photo('home-room.webp', 'Cameră cu pat dublu, mobilier din lemn și lumină naturală', 'home-stay-photo')}
-      </section>`,
+      </section>` : ''}`,
   });
 }
 
@@ -176,7 +197,7 @@ export function tableMenuPage(section) {
       </nav>
     </div>
     <div class="table-categories menu-panel--mobile-select">
-      ${categoryNavigation(links)}
+      ${categoryNavigation([...links, { id: 'livrare', label: 'Livrare' }])}
     </div>
   </header>
   <main class="wrap${restaurant ? ' menu-panel--green' : ''}">
@@ -187,6 +208,7 @@ export function tableMenuPage(section) {
     </section>`).join('')}
     ${withDaily ? dailyPanel(ui, true) : ''}
     ${links.length ? '' : '<p>Meniul va fi disponibil în curând.</p>'}
+    ${ui.deliverySection(true)}
   </main>
 </body>
 </html>`;
@@ -216,12 +238,14 @@ export function restaurantPage() {
         </div>
       </section>
       ${dailyPanel(ui)}
+      ${ui.deliverySection()}
       ${restaurantMenu(ui)}
       <section class="restaurant-story wrap">
         ${ui.photo('restaurant-story-tochitura.webp', 'Tochitură cu mămăligă, pâine proaspătă și tacâmuri pe o masă de lemn')}
         <div><p class="kicker">Lasă graba la ușă.</p><h2>Mai mult decât<br>o masă bună.</h2>
         <p>Un prânz între prieteni sau o duminică în familie. La Ava, ne plac mesele care adună oamenii și poveștile care mai cer încă o cafea. Așază-te. Ești de-al casei.</p></div>
       </section>
+      ${kitchenGallery(ui)}
       <section class="action-band action-band--occasion wrap">
         ${ui.photo('restaurant-wordmark.svg', 'AVA', 'occasion-wordmark')}
         <div><p class="kicker">Ocazii mici. Mese frumoase.</p><h2>La masă, cu toți ai tăi.</h2><p>Pentru un prânz tihnit sau o întâlnire în familie, îți păstrăm un loc.</p></div>
@@ -230,7 +254,7 @@ export function restaurantPage() {
           <a class="text-link" href="#meniul-zilei">Meniul zilei, la pachet ↗</a>
         </div>
       </section>
-      ${ui.relatedSection('Mai rămâi puțin.', [stories.pizza, stories.casa], { compact: true, subtitle: 'Descoperă și celelalte bucurii AVA' })}`,
+      ${ui.relatedSection('Mai rămâi puțin.', casaEnabled ? [stories.pizza, stories.casa] : [stories.pizza], { compact: true })}`,
   });
 }
 

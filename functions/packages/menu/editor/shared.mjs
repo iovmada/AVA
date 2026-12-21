@@ -2,10 +2,11 @@ const diningPhone = '+40 734 229 229';
 const diningCall = `tel:${diningPhone.replaceAll(' ', '')}`;
 const diningMap = 'https://maps.app.goo.gl/gPSRSJkumgxwuME99';
 const casaMap = 'https://www.google.com/maps/search/?api=1&amp;query=Brebu%2C+Cara%C8%99-Severin%2C+Rom%C3%A2nia';
+export const casaEnabled = false;
 const destinations = [
   ['pizzeria/', 'Pizzeria'],
   ['restaurant/', 'Restaurant'],
-  ['casa/', 'Casa'],
+  ...(casaEnabled ? [['casa/', 'Casa']] : []),
 ];
 
 export function layoutFor(page, base = page === 'home' ? './' : '../') {
@@ -29,16 +30,38 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
       : button('Rezervă', diningCall, page === 'restaurant' ? 'green' : 'wine', 'home-reserve-arrow.svg');
     return `<header class="page-header${page === 'casa' ? ' page-header--casa' : ''}">
       <div class="page-header-inner wrap">
-        <nav class="page-nav" aria-label="Navigare principală">${links}</nav>
+        <nav class="page-nav" aria-label="Navigare principală">${links}${page === 'casa' ? '' : '<a href="#livrare">Livrare</a>'}</nav>
         <a class="page-brand" href="${base}" aria-label="AVA Brebu, acasă">${logo}</a>
         <div class="page-reserve">${reserve}</div>
       </div>
     </header>`;
   }
 
-  function relatedCard({ href, label, title, image, description }, compact) {
+  function deliverySection(table = false) {
+    return `<section class="action-band delivery${table ? '' : ' wrap'}" id="livrare" aria-labelledby="delivery-title">
+        <div>
+          <p class="kicker">Livrare și ridicare</p>
+          <h2 id="delivery-title">Livrăm în Brebu și împrejurimi.</h2>
+          <p>Sună pentru livrare sau ridică personal comanda de la AVA.</p>
+          <div class="actions">
+            ${button(diningPhone, diningCall, 'wine', 'home-reserve-arrow.svg')}
+            ${page === 'pizzeria' && !table ? `<a class="text-link" href="${diningCall}">Rezervă o masă ↗</a>` : ''}
+          </div>
+        </div>
+        <table aria-label="Comanda minimă pentru livrare în localitățile din jurul Brebului">
+          <thead><tr><th scope="col">Localitate</th><th scope="col">Comandă minimă</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Valeadeni, Apadia</th><td>100 lei</td></tr>
+            <tr><th scope="row">Zorlențu Mare, Zorlencior, Delinești</th><td>150 lei</td></tr>
+            <tr><th scope="row">Soceni, Cornuțel</th><td>300 lei</td></tr>
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  function relatedCard({ href, label, title, image, imageSrc = asset(image), description }, compact) {
     return `<a class="related-card ${compact ? 'related-card--compact' : ''}" href="${base}${href}">
-      ${photo(image, '', 'related-photo')}
+      <img class="related-photo" src="${imageSrc}" alt="" loading="lazy" decoding="async">
       <div>${label ? `<p class="kicker">${label}</p>` : ''}<h3>${title}</h3>
       ${description ? `<p class="related-description">${description}</p>` : ''}</div>
       ${icon('home-story-arrow.svg')}
@@ -51,7 +74,7 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
       <div class="related-grid${seal ? ' related-grid--seal' : ''}">
         ${relatedCard(cards[0], compact)}
         ${seal ? photo(seal, '', 'related-seal') : ''}
-        ${relatedCard(cards[1], compact)}
+        ${cards[1] ? relatedCard(cards[1], compact) : ''}
       </div>
     </section>`;
   }
@@ -105,7 +128,7 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="${page === 'home' ? '#233f32' : '#f1eddf'}">
+  <meta name="theme-color" content="#f1eddf">
   <meta name="description" content="${description}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ro_RO">
@@ -126,7 +149,7 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
 `;
   }
 
-  return { base, asset, button, icon, photo, document, relatedSection, diningCall };
+  return { base, asset, button, icon, photo, document, relatedSection, deliverySection, diningCall };
 }
 
 export function escapeHtml(value) {

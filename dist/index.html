@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#233f32">
-  <meta name="description" content="AVA Brebu, locul în care se întâlnesc pizza din cuptor, bucatele bănățene și odihna fără grabă.">
+  <meta name="theme-color" content="#f1eddf">
+  <meta name="description" content="Pizza și bucate bănățene la AVA Brebu. Descoperă meniurile și zonele de livrare.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ro_RO">
-  <meta property="og:title" content="AVA Brebu • Pizzerie, restaurant și cazare">
-  <meta property="og:description" content="AVA Brebu, locul în care se întâlnesc pizza din cuptor, bucatele bănățene și odihna fără grabă.">
-  <title>AVA Brebu • Pizzerie, restaurant și cazare</title>
+  <meta property="og:title" content="AVA Brebu • Pizzerie și restaurant">
+  <meta property="og:description" content="Pizza și bucate bănățene la AVA Brebu. Descoperă meniurile și zonele de livrare.">
+  <title>AVA Brebu • Pizzerie și restaurant</title>
   <link rel="icon" href="./assets/ava-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
 
@@ -20,67 +20,82 @@
   <main id="continut">
       <section class="home-intro" aria-labelledby="home-title">
         <h1 class="sr-only" id="home-title">AVA Brebu</h1>
-        <img class="home-brand" src="./assets/site/home-masthead-logo.svg" alt="AVA Brebu" width="162" height="161">
-        <a class="pill pill--light-outline" href="tel:+40734229229">Rezervă o masă<img class="icon" src="./assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
+        <img class="home-brand" src="./assets/site/pizza-header-logo.svg" alt="AVA Brebu" width="136" height="136">
+        <div class="actions">
+          <a class="pill pill--wine" href="tel:+40734229229">Rezervă o masă<img class="icon" src="./assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
+          <a class="text-link" href="#livrare">Livrare ↓</a>
+        </div>
         <div class="entry-grid">
-          <a class="entry-card entry-card--pizza" href="./pizzeria/">
-    <img class="entry-photo" src="./assets/site/home-pizza.webp" alt="" fetchpriority="high" decoding="async">
-    <div class="entry-copy">
+          <a class="entry-card entry-card--pizza" href="./pizzeria/" aria-label="Descoperă pizzeria">
+    <div class="home-story-photo"><img class="entry-photo" src="./assets/pizza-portrait-640.webp"
+              srcset="./assets/pizza-portrait-640.webp 640w, ./assets/pizza-portrait-1200.webp 1200w"
+              sizes="(max-width: 730px) min(440px, 92vw), min(420px, 32vw)" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="home-story-title"><h2>Pizzeria</h2><img class="icon" src="./assets/site/home-story-arrow.svg" alt="" aria-hidden="true"></div>
+    <p>Mai e loc de o felie?</p>
+  </a>
+          <a class="entry-card entry-card--restaurant" href="./restaurant/" aria-label="Descoperă restaurantul">
+    <div class="home-story-photo"><img class="entry-photo" src="./assets/restaurant-hero-room-mobile.webp" alt="" decoding="async"></div>
+    <div class="home-story-title"><h2>Restaurant</h2><img class="icon" src="./assets/site/home-story-arrow.svg" alt="" aria-hidden="true"></div>
+    <p>Bucate bănățene. Oameni la masă.</p>
+  </a>
 
-      <h2>Pizzeria</h2>
-      <p>Aluat bun. Foc viu. Încă o felie.</p>
-      <div class="entry-link">Descoperă pizzeria<img class="icon" src="./assets/site/home-card-arrow.svg" alt="" aria-hidden="true"></div>
-    </div>
-  </a>
-          <a class="entry-card entry-card--restaurant" href="./restaurant/">
-    <img class="entry-photo" src="./assets/site/home-dining.webp" alt="" loading="lazy" decoding="async">
-    <div class="entry-copy">
-
-      <h2>Restaurant</h2>
-      <p>Bucate bănățene. Oameni la masă.</p>
-      <div class="entry-link">Descoperă restaurantul<img class="icon" src="./assets/site/home-card-arrow.svg" alt="" aria-hidden="true"></div>
-    </div>
-  </a>
-          <a class="entry-card entry-card--stay" href="./casa/">
-    <img class="entry-photo" src="./assets/site/home-room.webp" alt="" loading="lazy" decoding="async">
-    <div class="entry-copy">
-      <p class="entry-soon">În curând</p>
-      <h2>Cazare</h2>
-      <p>Camere liniștite. Dimineți fără grabă.</p>
-      <div class="entry-link">Descoperă casa<img class="icon" src="./assets/site/home-card-arrow.svg" alt="" aria-hidden="true"></div>
-    </div>
-  </a>
         </div>
       </section>
-      <section class="home-stories" aria-labelledby="home-stories-title">
-        <div class="wrap">
-          <h2 id="home-stories-title">Fă loc bucuriei.</h2>
-          <div class="home-story-grid">
-            <a class="home-story home-story--pizza" href="./pizzeria/">
-              <div class="home-story-photo"><img class="" src="./assets/site/home-pizza.webp" alt="Pizza la cuptor, servită pe o masă de lemn" loading="lazy" decoding="async"></div>
-              <div class="home-story-title"><h3>Foc viu.<br>Poftă bună.</h3><img class="icon" src="./assets/site/home-story-arrow.svg" alt="" aria-hidden="true"></div>
-              <p>Margini rumene, ingrediente bune și bucuria de a împărți. Pizza noastră are un secret simplu: nu grăbim nimic.</p>
-            </a>
-            <a class="home-story home-story--dining" href="./restaurant/">
-              <div class="home-story-photo"><img class="" src="./assets/site/home-dining.webp" alt="O masă pregătită în restaurantul AVA" loading="lazy" decoding="async"></div>
-              <div class="home-story-title"><h3>Ca duminica,<br>în fiecare zi.</h3><img class="icon" src="./assets/site/home-story-arrow.svg" alt="" aria-hidden="true"></div>
-              <p>Bucate bănățene, rețete de familie și loc pentru toți ai tăi. Gustul acela pe care îl recunoști din prima.</p>
-            </a>
+      <div class="home-gallery">
+        <section class="kitchen-gallery wrap" id="galerie" aria-labelledby="gallery-title">
+    <h2 class="kicker" id="gallery-title">Din bucătăria AVA</h2>
+    <div class="gallery-grid">
+      <a href="./assets/site/galerie-bucatarie.webp" aria-label="Mărește fotografia – Bucătăreasă în bucătăria AVA">
+        <img src="./assets/site/galerie-bucatarie-640.webp" alt="Bucătăreasă în bucătăria AVA" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="./assets/site/galerie-bucatarie-640.webp 640w, ./assets/site/galerie-bucatarie.webp 1448w">
+      </a><a href="./assets/site/galerie-paine.webp" aria-label="Mărește fotografia – Coșuri cu pâinea casei">
+        <img src="./assets/site/galerie-paine-640.webp" alt="Coșuri cu pâinea casei" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="./assets/site/galerie-paine-640.webp 640w, ./assets/site/galerie-paine.webp 1086w">
+      </a><a href="./assets/site/galerie-platou.webp" aria-label="Mărește fotografia – Platou cu sarmale, cârnăciori și mămăligă">
+        <img src="./assets/site/galerie-platou-640.webp" alt="Platou cu sarmale, cârnăciori și mămăligă" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="./assets/site/galerie-platou-640.webp 640w, ./assets/site/galerie-platou.webp 1600w">
+      </a><a href="./assets/site/galerie-desert.webp" aria-label="Mărește fotografia – Cheesecake cu citrice și cheesecake cu fructe de pădure">
+        <img src="./assets/site/galerie-desert-640.webp" alt="Cheesecake cu citrice și cheesecake cu fructe de pădure" loading="lazy" decoding="async"
+          sizes="(min-width: 1440px) 646px, 45vw"
+          srcset="./assets/site/galerie-desert-640.webp 640w, ./assets/site/galerie-desert.webp 1448w">
+      </a>
+    </div>
+    <dialog class="gallery-viewer" aria-label="Fotografii din bucătăria AVA">
+      <img alt="">
+      <div class="gallery-controls">
+        <button type="button" aria-label="Fotografia anterioară" data-step="-1">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Fotografia următoare" data-step="1">→</button>
+        <button type="button" aria-label="Închide galeria" data-close autofocus>×</button>
+      </div>
+    </dialog>
+    <script type="module" src="./gallery.js"></script>
+  </section>
+        <img class="home-story-seal" src="./assets/site/home-seal.svg" alt="" loading="lazy" decoding="async">
+      </div>
+      <section class="action-band delivery wrap" id="livrare" aria-labelledby="delivery-title">
+        <div>
+          <p class="kicker">Livrare și ridicare</p>
+          <h2 id="delivery-title">Livrăm în Brebu și împrejurimi.</h2>
+          <p>Sună pentru livrare sau ridică personal comanda de la AVA.</p>
+          <div class="actions">
+            <a class="pill pill--wine" href="tel:+40734229229">+40 734 229 229<img class="icon" src="./assets/site/home-reserve-arrow.svg" alt="" aria-hidden="true"></a>
+
           </div>
-          <img class="home-story-seal" src="./assets/site/home-seal.svg" alt="" loading="lazy" decoding="async">
         </div>
+        <table aria-label="Comanda minimă pentru livrare în localitățile din jurul Brebului">
+          <thead><tr><th scope="col">Localitate</th><th scope="col">Comandă minimă</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Valeadeni, Apadia</th><td>100 lei</td></tr>
+            <tr><th scope="row">Zorlențu Mare, Zorlencior, Delinești</th><td>150 lei</td></tr>
+            <tr><th scope="row">Soceni, Cornuțel</th><td>300 lei</td></tr>
+          </tbody>
+        </table>
       </section>
-      <section class="home-stay" aria-labelledby="home-stay-title">
-        <div class="home-stay-copy">
-          <p class="kicker">Cazare</p>
-          <div>
-            <h2 id="home-stay-title">Mai stai.<br>Îți prinde bine.</h2>
-            <p>După o masă bună, vine o noapte liniștită. Camere calde, dimineți blânde și nicio grabă să pleci.</p>
-          </div>
-          <a class="line-link" href="./casa/">Găsește-ți camera <img class="icon" src="./assets/site/home-room-arrow.svg" alt="" aria-hidden="true"></a>
-        </div>
-        <img class="home-stay-photo" src="./assets/site/home-room.webp" alt="Cameră cu pat dublu, mobilier din lemn și lumină naturală" loading="lazy" decoding="async">
-      </section></main>
+      </main>
   <footer id="contact" class="site-footer site-footer--patterned">
       <div class="wrap">
 
@@ -94,7 +109,7 @@
           </a>
           <nav class="footer-links" aria-label="Explorează">
             <p class="kicker">Explorează</p>
-            <a href="./pizzeria/">Pizzeria</a><a href="./restaurant/">Restaurant</a><a href="./casa/">Casa</a>
+            <a href="./pizzeria/">Pizzeria</a><a href="./restaurant/">Restaurant</a>
           </nav>
           <div class="footer-links">
             <p class="kicker">Contact &amp; rezervări</p>
