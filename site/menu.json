@@ -1201,6 +1201,7 @@
       "energyKcal": 283.9,
       "allergens": [
         "Gluten",
+        "Pește",
         "Soia",
         "Lapte"
       ],
@@ -1296,6 +1297,7 @@
       "energyKj": 345.2,
       "energyKcal": 82.4,
       "allergens": [
+        "Gluten",
         "Lapte"
       ]
     }
@@ -1313,6 +1315,7 @@
       "energyKj": 505.1,
       "energyKcal": 120.7,
       "allergens": [
+        "Gluten",
         "Pește",
         "Lapte"
       ]
@@ -1331,6 +1334,7 @@
       "energyKj": 517.2,
       "energyKcal": 124.2,
       "allergens": [
+        "Gluten",
         "Lapte",
         "Ciuperci"
       ]
@@ -1349,6 +1353,7 @@
       "energyKj": 518.3,
       "energyKcal": 123.8,
       "allergens": [
+        "Gluten",
         "Soia",
         "Lapte"
       ],
@@ -1371,6 +1376,7 @@
       "energyKj": 650.7,
       "energyKcal": 155.1,
       "allergens": [
+        "Gluten",
         "Lapte"
       ]
     }
