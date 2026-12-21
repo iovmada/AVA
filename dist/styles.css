@@ -326,6 +326,7 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 .dish-copy p:not(.dish-price) { font-size: .9rem; line-height: 1.45; }
 .dish-copy .dish-detail { color: #ded4be; font-size: .76rem !important; }
 .dish-description { max-width: 33rem; }
+.dish-copy .dish-nutrition { margin-top: -4px; max-width: 33rem; color: #ded4be; font-size: .66rem !important; line-height: 1.5 !important; opacity: .7; }
 .menu-featured-label { margin-block: 4px 14px; color: var(--gold); }
 .featured-dish { overflow: hidden; border: 1px solid var(--light-line); border-radius: 24px; background: #233f32; }
 .featured-photo { position: relative; }

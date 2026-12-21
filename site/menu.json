@@ -7,7 +7,15 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping",
     "weight": 460,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1289.7,
+      "energyKcal": 308.2,
+      "allergens": [
+        "Gluten",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-12",
@@ -17,7 +25,15 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping",
     "weight": 1200,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1289.7,
+      "energyKcal": 308.2,
+      "allergens": [
+        "Gluten",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-5",
@@ -27,7 +43,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, bacon, ardei, măsline",
     "weight": 610,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1192.8,
+      "energyKcal": 285.1,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-13",
@@ -37,7 +66,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, bacon, ardei, măsline",
     "weight": 1380,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1192.8,
+      "energyKcal": 285.1,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-3",
@@ -47,7 +89,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, salam, ciuperci, măsline",
     "weight": 610,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1160.6,
+      "energyKcal": 277.6,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-14",
@@ -57,7 +112,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, salam, ciuperci, măsline",
     "weight": 1590,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1160.6,
+      "energyKcal": 277.6,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-15",
@@ -67,7 +135,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline, ardei",
     "weight": 610,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1156.3,
+      "energyKcal": 276.5,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-16",
@@ -77,7 +158,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline, ardei",
     "weight": 1590,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1156.3,
+      "energyKcal": 276.5,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-17",
@@ -87,7 +181,21 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, mușchi, cârnați, ciuperci, ceapă, porumb, ou",
     "weight": 630,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1067,
+      "energyKcal": 255.2,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-18",
@@ -97,7 +205,21 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, mușchi, cârnați, ciuperci, ceapă, porumb, ou",
     "weight": 1510,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1067,
+      "energyKcal": 255.2,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-8",
@@ -107,7 +229,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline",
     "weight": 610,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1160,
+      "energyKcal": 277.5,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-19",
@@ -117,7 +252,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, cârnați, ciuperci, măsline",
     "weight": 1590,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1160,
+      "energyKcal": 277.5,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-1",
@@ -127,7 +275,16 @@
     "description": "Aluat pizza, mozzarella, topping, cașcaval afumat, gorgonzola, Gran Cucina",
     "weight": 470,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1434.8,
+      "energyKcal": 343.1,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-20",
@@ -137,7 +294,16 @@
     "description": "Aluat pizza, mozzarella, topping, cașcaval afumat, gorgonzola, Gran Cucina",
     "weight": 1310,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1434.8,
+      "energyKcal": 343.1,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-21",
@@ -147,7 +313,19 @@
     "description": "Aluat pizza, mozzarella, topping, bacon, gorgonzola, Gran Cucina",
     "weight": 530,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1369.8,
+      "energyKcal": 327.5,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-22",
@@ -157,7 +335,19 @@
     "description": "Aluat pizza, mozzarella, topping, bacon, gorgonzola, Gran Cucina",
     "weight": 1310,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1369.8,
+      "energyKcal": 327.5,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-23",
@@ -167,7 +357,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă",
     "weight": 570,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1127.3,
+      "energyKcal": 269.4,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-24",
@@ -177,7 +380,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă",
     "weight": 1400,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1127.3,
+      "energyKcal": 269.4,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-2",
@@ -187,7 +403,21 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, ciuperci",
     "weight": 570,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1186.1,
+      "energyKcal": 283.7,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte",
+        "Ciuperci"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-25",
@@ -197,7 +427,21 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, șuncă, ciuperci",
     "weight": 1400,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1186.1,
+      "energyKcal": 283.7,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte",
+        "Ciuperci"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-26",
@@ -207,7 +451,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, salam",
     "weight": 510,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1325.6,
+      "energyKcal": 316.8,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-27",
@@ -217,7 +474,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, salam",
     "weight": 1300,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1325.6,
+      "energyKcal": 316.8,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-28",
@@ -227,7 +497,16 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, ciuperci",
     "weight": 530,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1232.8,
+      "energyKcal": 295.1,
+      "allergens": [
+        "Gluten",
+        "Lapte",
+        "Ciuperci"
+      ]
+    }
   },
   {
     "id": "pizzeria-29",
@@ -237,7 +516,16 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, ciuperci",
     "weight": 1280,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1232.8,
+      "energyKcal": 295.1,
+      "allergens": [
+        "Gluten",
+        "Lapte",
+        "Ciuperci"
+      ]
+    }
   },
   {
     "id": "pizzeria-4",
@@ -247,7 +535,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, salam, ardei iute, măsline",
     "weight": 555,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1255.2,
+      "energyKcal": 300.1,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-30",
@@ -257,7 +558,20 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, salam, ardei iute, măsline",
     "weight": 1290,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1255.2,
+      "energyKcal": 300.1,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-10",
@@ -267,7 +581,16 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, ceapă, ton",
     "weight": 505,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1254.7,
+      "energyKcal": 299.9,
+      "allergens": [
+        "Gluten",
+        "Pește",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-31",
@@ -277,7 +600,16 @@
     "description": "Aluat pizza, suc de roșii, mozzarella, topping, ceapă, ton",
     "weight": 1280,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1254.7,
+      "energyKcal": 299.9,
+      "allergens": [
+        "Gluten",
+        "Pește",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-7",
@@ -287,7 +619,14 @@
     "description": "Aluat pizza, suc de roșii, ciuperci, porumb, ardei, măsline",
     "weight": 610,
     "category": "Pizza 34 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 883.8,
+      "energyKcal": 211.3,
+      "allergens": [
+        "Gluten"
+      ]
+    }
   },
   {
     "id": "pizzeria-32",
@@ -297,7 +636,14 @@
     "description": "Aluat pizza, suc de roșii, ciuperci, porumb, ardei, măsline",
     "weight": 1570,
     "category": "Pizza 48 cm",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 883.8,
+      "energyKcal": 211.3,
+      "allergens": [
+        "Gluten"
+      ]
+    }
   },
   {
     "id": "pizzeria-33",
@@ -367,7 +713,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos dulce/acrișor 10 g, salată verde",
     "weight": 230,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 743,
+      "energyKcal": 177.7,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-40",
@@ -377,7 +736,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos chili 10 g, ardei iute jalapeño 10 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă",
     "weight": 300,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 710.8,
+      "energyKcal": 170.1,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-41",
@@ -387,7 +759,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos cheddar cald 100 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă",
     "weight": 370,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1027.2,
+      "energyKcal": 245.6,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-42",
@@ -397,7 +782,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, bacon 20 g, ceapă roșie, salată, salată coleslaw 30 g, roșii, ceapă crocantă",
     "weight": 300,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 711.5,
+      "energyKcal": 170.2,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-43",
@@ -407,7 +805,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos dulce/acrișor 10 g, salată verde, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g",
     "weight": 360,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 994.4,
+      "energyKcal": 237.4,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-44",
@@ -417,7 +828,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/picant 10 g, sos chili 10 g, ardei iute jalapeño 10 g, bacon 20 g, ceapă roșie, salată, roșii, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos chili 40 g",
     "weight": 440,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 955.4,
+      "energyKcal": 228,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-45",
@@ -427,7 +851,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos cheddar 10 g, bacon 20 g, salată, roșii, ceapă, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 10 g, sos cheddar cald 80 g, sos dulce/picant 40 g",
     "weight": 480,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1129.1,
+      "energyKcal": 269.7,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-46",
@@ -437,7 +874,20 @@
     "description": "Carne de vită Black Angus 100 g, chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, bacon 20 g, ceapă roșie, salată, salată coleslaw 30 g, roșii, ceapă crocantă, cartofi prăjiți 100 g (produs congelat), sos dulce/picant 40 g",
     "weight": 440,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 936.5,
+      "energyKcal": 223.5,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-47",
@@ -448,7 +898,20 @@
     "weight": 440,
     "category": "Burgeri",
     "active": true,
-    "volume": 330
+    "volume": 330,
+    "nutrition": {
+      "energyKj": 955.4,
+      "energyKcal": 228,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-48",
@@ -459,7 +922,20 @@
     "weight": 360,
     "category": "Burgeri",
     "active": true,
-    "volume": 330
+    "volume": 330,
+    "nutrition": {
+      "energyKj": 994.4,
+      "energyKcal": 237.4,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-49",
@@ -470,7 +946,20 @@
     "weight": 480,
     "category": "Burgeri",
     "active": true,
-    "volume": 330
+    "volume": 330,
+    "nutrition": {
+      "energyKj": 1129.1,
+      "energyKcal": 269.7,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-50",
@@ -481,7 +970,20 @@
     "weight": 440,
     "category": "Burgeri",
     "active": true,
-    "volume": 330
+    "volume": 330,
+    "nutrition": {
+      "energyKj": 936.5,
+      "energyKcal": 223.5,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-51",
@@ -491,7 +993,20 @@
     "description": "File din piept de pui pane 60% pui 100 g (produs congelat), chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, salată 10 g",
     "weight": 230,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1033.7,
+      "energyKcal": 246.4,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-52",
@@ -501,7 +1016,20 @@
     "description": "File din piept de pui pane 60% pui 100 g (produs congelat), chiflă 80 g (produs congelat), cheddar 20 g, sos dulce/acrișor 10 g, sos dulce/picant 10 g, salată 10 g, cartofi prăjiți 100 g (produs congelat), sos 30 g",
     "weight": 360,
     "category": "Burgeri",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 958.7,
+      "energyKcal": 228.4,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-53",
@@ -512,7 +1040,20 @@
     "weight": 380,
     "category": "Burgeri",
     "active": true,
-    "volume": 330
+    "volume": 330,
+    "nutrition": {
+      "energyKj": 1033.7,
+      "energyKcal": 246.4,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "traces": [
+        "Fructe cu coajă lemnoasă",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-54",
@@ -572,7 +1113,17 @@
     "description": "Sos de roșii cu busuioc Barilla, penne Barilla",
     "weight": 450,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1187.9,
+      "energyKcal": 283.9,
+      "allergens": [
+        "Gluten"
+      ],
+      "traces": [
+        "Soia"
+      ]
+    }
   },
   {
     "id": "pizzeria-60",
@@ -582,7 +1133,17 @@
     "description": "Sos de roșii cu busuioc Barilla, penne Barilla, ardei iute",
     "weight": 450,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1195.1,
+      "energyKcal": 285.6,
+      "allergens": [
+        "Gluten"
+      ],
+      "traces": [
+        "Soia"
+      ]
+    }
   },
   {
     "id": "pizzeria-61",
@@ -592,7 +1153,17 @@
     "description": "Sos Napoletana Barilla, penne Barilla, morcovi, ceapă, pulpă de roșii, busuioc",
     "weight": 450,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1284.3,
+      "energyKcal": 307.3,
+      "allergens": [
+        "Gluten"
+      ],
+      "traces": [
+        "Soia"
+      ]
+    }
   },
   {
     "id": "pizzeria-62",
@@ -602,7 +1173,19 @@
     "description": "Bacon, ceapă, sos Napoletana Barilla, penne Barilla",
     "weight": 500,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1216,
+      "energyKcal": 290.9,
+      "allergens": [
+        "Gluten"
+      ],
+      "traces": [
+        "Soia",
+        "Lapte",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-63",
@@ -612,7 +1195,19 @@
     "description": "Paste, mozzarella, ton, Gran Cucina, piper",
     "weight": 450,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1187.9,
+      "energyKcal": 283.9,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-64",
@@ -622,7 +1217,19 @@
     "description": "Penne Barilla, bacon, mozzarella, Gran Cucina, piper",
     "weight": 420,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 889.6,
+      "energyKcal": 212.2,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-65",
@@ -632,7 +1239,16 @@
     "description": "Penne Barilla, mozzarella, gorgonzola, cașcaval afumat, topping, Gran Cucina",
     "weight": 400,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 953.6,
+      "energyKcal": 227.6,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-66",
@@ -642,7 +1258,20 @@
     "description": "Paste, mozzarella, șuncă, Gran Cucina, piper",
     "weight": 420,
     "category": "Paste",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 742.5,
+      "energyKcal": 177,
+      "allergens": [
+        "Gluten",
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-67",
@@ -662,7 +1291,14 @@
     "description": "Salată verde, bacon prăjit în cuptor, roșii, castraveți, ardei, mozzarella, topping, porumb, crutoane",
     "weight": 400,
     "category": "Salate",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 345.2,
+      "energyKcal": 82.4,
+      "allergens": [
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-69",
@@ -672,7 +1308,15 @@
     "description": "Salată verde, ton, roșii, ceapă roșie, piper, mozzarella, topping, crutoane",
     "weight": 400,
     "category": "Salate",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 505.1,
+      "energyKcal": 120.7,
+      "allergens": [
+        "Pește",
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-70",
@@ -682,7 +1326,15 @@
     "description": "Salată verde, ciuperci la cuptor, roșii, ardei, porumb, măsline, mozzarella, topping, crutoane",
     "weight": 400,
     "category": "Salate",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 517.2,
+      "energyKcal": 124.2,
+      "allergens": [
+        "Lapte",
+        "Ciuperci"
+      ]
+    }
   },
   {
     "id": "pizzeria-71",
@@ -692,7 +1344,19 @@
     "description": "Salată verde, roșii, șuncă, ceapă, ardei, castravete, mozzarella, topping, crutoane",
     "weight": 400,
     "category": "Salate",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 518.3,
+      "energyKcal": 123.8,
+      "allergens": [
+        "Soia",
+        "Lapte"
+      ],
+      "traces": [
+        "Țelină",
+        "Muștar"
+      ]
+    }
   },
   {
     "id": "pizzeria-72",
@@ -702,7 +1366,14 @@
     "description": "Salată verde 100 g, roșii 70 g, castraveți 30 g, file din piept de pui pane 60% pui 120 g (produs congelat), crutoane 30 g, mozzarella 30 g, topping pizza 20 g",
     "weight": null,
     "category": "Salate",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 650.7,
+      "energyKcal": 155.1,
+      "allergens": [
+        "Lapte"
+      ]
+    }
   },
   {
     "id": "pizzeria-73",
@@ -1012,7 +1683,11 @@
     "weight": null,
     "category": "Băuturi",
     "active": true,
-    "volume": 300
+    "volume": 300,
+    "nutrition": {
+      "energyKj": 193.9,
+      "energyKcal": 45.8
+    }
   },
   {
     "id": "pizzeria-102",
@@ -1023,7 +1698,11 @@
     "weight": null,
     "category": "Băuturi",
     "active": true,
-    "volume": 300
+    "volume": 300,
+    "nutrition": {
+      "energyKj": 153.2,
+      "energyKcal": 36.3
+    }
   },
   {
     "id": "pizzeria-103",
@@ -1034,7 +1713,11 @@
     "weight": null,
     "category": "Băuturi",
     "active": true,
-    "volume": 300
+    "volume": 300,
+    "nutrition": {
+      "energyKj": 148.4,
+      "energyKcal": 35.2
+    }
   },
   {
     "id": "pizzeria-104",

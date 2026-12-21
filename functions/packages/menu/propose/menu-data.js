@@ -107,6 +107,7 @@ function validateProposal(input, current) {
     }
     if (restaurant && raw.servings != null) item.servings = raw.servings;
     if (before?.note) item.note = before.note;
+    if (before?.nutrition) item.nutrition = before.nutrition;
     if (raw.photo) {
       item.photo = before?.photo === raw.photo && /^[a-z0-9-]+\.webp$/.test(raw.photo) ? before.photo : photoFile(raw.photo, photos);
       if (before?.label) item.label = before.label;
