@@ -28,7 +28,7 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
       : `<img src="${asset(page === 'pizzeria' ? 'pizza-header-logo.svg' : 'restaurant-header-logo.svg')}" width="127" height="127" alt="">`;
     const reserve = page === 'casa'
       ? button('Întreabă de o cameră', '#contact', 'outline', 'casa-header-arrow.svg')
-      : button(page === 'pizzeria' ? 'Sună' : 'Rezervă', diningCall, page === 'restaurant' ? 'green' : 'wine', 'home-reserve-arrow.svg');
+      : button('Sună', diningCall, page === 'restaurant' ? 'green' : 'wine', 'home-reserve-arrow.svg');
     return `<header class="page-header${page === 'casa' ? ' page-header--casa' : ''}">
       <div class="page-header-inner wrap">
         <nav class="page-nav" aria-label="Navigare principală">${links}${page === 'casa' ? '' : '<a href="#livrare">Livrare</a>'}</nav>
@@ -152,7 +152,7 @@ export function layoutFor(page, base = page === 'home' ? './' : '../') {
 `;
   }
 
-  return { base, asset, button, icon, photo, document, relatedSection, deliverySection, diningCall };
+  return { base, asset, button, icon, photo, document, relatedSection, deliverySection, diningCall, diningPhone };
 }
 
 export function escapeHtml(value) {

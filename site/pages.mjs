@@ -90,42 +90,14 @@ export function pizzaPage() {
   return renderPizzaPage(menu, categories);
 }
 
-const dailyCourseLabels = [
-  ['Felul întâi', 'course-soup.svg'],
-  ['Felul principal', 'course-main.svg'],
-  ['Alături', 'course-side.svg'],
-];
-
-const dailyMenu = menu.filter(({ section, active }) => section === 'daily' && active);
-
-function dailyPanel(ui, table = false) {
-  const weightLabel = (grams) => `<span class="daily-weight">${grams}&nbsp;g</span>`;
+function dailyPanel(ui) {
   return `<section class="daily-panel wrap" id="meniul-zilei" aria-labelledby="daily-title" style="--menu-texture: url('${ui.asset('restaurant-daily-texture.webp')}')">
-    <header class="panel-head">
-      ${table ? '' : '<p class="kicker">Meniul zilei / O pauză cum se cuvine</p>'}
-      <h2 id="daily-title">${table ? 'Meniul zilei' : 'Prânzul are gust la meniul zilei'}</h2>
-      <p>Luni – Vineri / 12:00 – 16:00</p>
-    </header>
-    <div class="daily-grid">
-      ${dailyMenu.map(({ name, price, servings, courses, breadWeight }) => `<article class="daily-card">
-          <h3 class="sr-only">${escapeHtml(name)}</h3>
-          <dl>
-            ${dailyCourseLabels.map(([label, icon], index) => {
-              const [dish, grams] = courses[index];
-              return `<div><dt class="sr-only">${label}</dt><dd>${ui.icon(icon)}<span>${escapeHtml(dish)}</span>${weightLabel(grams)}</dd></div>`;
-            }).join('')}
-          </dl>
-          <div class="daily-summary">
-            <p class="daily-bread">${ui.icon('course-bread.svg')}<span>Pâine de casă inclusă</span>${weightLabel(breadWeight)}</p>
-            <p class="daily-price">${price} lei <small class="daily-serving">/ ${servings} ${servings === 1 ? 'porție' : 'porții'}</small></p>
-          </div>
-      </article>`).join('') || '<p>Meniul zilei va fi disponibil în curând.</p>'}
+    <h2 id="daily-title">Meniul zilei <span>35 lei</span></h2>
+    <p>O supă sau o ciorbă, un fel principal cu carne și un desert. În unele zile avem și o variantă de post.</p>
+    <div class="actions">
+      <a class="pill pill--gold" href="https://www.facebook.com/profile.php?id=61597551508961" target="_blank" rel="noopener noreferrer">Vezi meniul pe Facebook <span aria-hidden="true">↗</span></a>
+      ${ui.button(ui.diningPhone, ui.diningCall, 'light-outline', 'home-reserve-arrow.svg')}
     </div>
-    <p class="daily-portion-note">Gramajele și porțiile sunt orientative.</p>
-    ${table ? '' : `<div class="daily-footer">
-      <div><h3>Veniți mai mulți? Vă facem loc.</h3><p>Pentru grupuri și mese în familie, pregătim totul din timp.</p></div>
-      ${ui.button('Contactează-ne', ui.diningCall, 'cream', 'restaurant-daily-arrow.svg')}
-    </div>`}
   </section>`;
 }
 
@@ -173,8 +145,7 @@ export function tableMenuPage(section) {
   const restaurant = section === 'restaurant';
   const name = restaurant ? 'Restaurant' : 'Pizzeria';
   const groups = menuSections(section);
-  const withDaily = restaurant && dailyMenu.length > 0;
-  const links = withDaily ? [...groups, { id: 'meniul-zilei', label: 'Meniul zilei' }] : groups;
+  const links = restaurant ? [...groups, { id: 'meniul-zilei', label: 'Meniul zilei' }] : groups;
   return `<!doctype html>
 <html lang="ro">
 <head>
@@ -206,7 +177,7 @@ export function tableMenuPage(section) {
       <h2 id="${id}-title">${label}</h2>
       ${menuGroup(ui, entries)}
     </section>`).join('')}
-    ${withDaily ? dailyPanel(ui, true) : ''}
+    ${restaurant ? dailyPanel(ui) : ''}
     ${links.length ? '' : '<p>Meniul va fi disponibil în curând.</p>'}
     ${ui.deliverySection(true)}
   </main>
