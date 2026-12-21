@@ -161,7 +161,18 @@ export function escapeHtml(value) {
   })[character]);
 }
 
-function menuItem({ name, price, description, weight, volume, sideWeights = [], servings, note, section }, heading) {
+function nutritionFacts(nutrition) {
+  if (!nutrition) return '';
+  const number = value => value.toLocaleString('ro-RO', { maximumFractionDigits: 1 });
+  const allergens = [
+    nutrition.allergens?.length && `Alergeni: ${nutrition.allergens.map(escapeHtml).join(', ')}`,
+    nutrition.traces?.length && `Poate conține urme de: ${nutrition.traces.map(escapeHtml).join(', ')}`,
+  ].filter(Boolean).join('. ');
+  return `
+    <p class="dish-nutrition">${number(nutrition.energyKcal)} kcal · ${number(nutrition.energyKj)} kJ / 100 g${allergens ? `<br>${allergens}` : ''}</p>`;
+}
+
+function menuItem({ name, price, description, weight, volume, sideWeights = [], servings, note, section, nutrition }, heading) {
   const grams = value => `${section === 'restaurant' ? value.toLocaleString('ro-RO') : value} g`;
   const portion = [weight && grams(weight), volume && `${volume} ml`, ...sideWeights.map(grams)].filter(Boolean).join(' / ');
   const people = servings && `${servings} ${servings === 1 ? 'persoană' : 'persoane'}`;
@@ -170,7 +181,7 @@ function menuItem({ name, price, description, weight, volume, sideWeights = [], 
   return `<div class="dish-copy">
     <div class="dish-title"><${heading}>${escapeHtml(name)}</${heading}>${price == null ? '' : `<p class="dish-price">${formattedPrice} <small>lei</small></p>`}</div>
     ${description ? `<p class="dish-description">${escapeHtml(description).replaceAll('\n', '<br>')}</p>` : ''}
-    ${detail ? `<p class="dish-detail">${escapeHtml(detail)}</p>` : ''}
+    ${detail ? `<p class="dish-detail">${escapeHtml(detail)}</p>` : ''}${nutritionFacts(nutrition)}
   </div>`;
 }
 
