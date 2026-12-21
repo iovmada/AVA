@@ -1201,6 +1201,7 @@
       "energyKcal": 283.9,
       "allergens": [
         "Gluten",
+        "Pește",
         "Soia",
         "Lapte"
       ],
@@ -1296,6 +1297,7 @@
       "energyKj": 345.2,
       "energyKcal": 82.4,
       "allergens": [
+        "Gluten",
         "Lapte"
       ]
     }
@@ -1313,6 +1315,7 @@
       "energyKj": 505.1,
       "energyKcal": 120.7,
       "allergens": [
+        "Gluten",
         "Pește",
         "Lapte"
       ]
@@ -1331,6 +1334,7 @@
       "energyKj": 517.2,
       "energyKcal": 124.2,
       "allergens": [
+        "Gluten",
         "Lapte",
         "Ciuperci"
       ]
@@ -1349,6 +1353,7 @@
       "energyKj": 518.3,
       "energyKcal": 123.8,
       "allergens": [
+        "Gluten",
         "Soia",
         "Lapte"
       ],
@@ -1371,6 +1376,7 @@
       "energyKj": 650.7,
       "energyKcal": 155.1,
       "allergens": [
+        "Gluten",
         "Lapte"
       ]
     }
@@ -1957,7 +1963,17 @@
     "weight": null,
     "category": "Supe și ciorbe",
     "active": true,
-    "volume": 350
+    "volume": 350,
+    "nutrition": {
+      "energyKj": 188,
+      "energyKcal": 45,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Țelină"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-9",
@@ -1973,7 +1989,17 @@
       40,
       10,
       100
-    ]
+    ],
+    "nutrition": {
+      "energyKj": 314,
+      "energyKcal": 75,
+      "allergens": [
+        "Lapte",
+        "Ouă",
+        "Țelină"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-10",
@@ -1988,7 +2014,15 @@
     "sideWeights": [
       100,
       100
-    ]
+    ],
+    "nutrition": {
+      "energyKj": 251,
+      "energyKcal": 60,
+      "allergens": [
+        "Țelină"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-11",
@@ -1998,7 +2032,18 @@
     "description": "Cartofi aurii, salată asortată, sos barbecue și pâinea casei.",
     "weight": 800,
     "category": "Specialități la cuptor",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1050,
+      "energyKcal": 251,
+      "allergens": [
+        "Gluten"
+      ],
+      "traces": [
+        "Muștar"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-12",
@@ -2008,7 +2053,15 @@
     "description": "Cartofi aurii, salată de ardei copți și pâinea casei.",
     "weight": 600,
     "category": "Specialități la cuptor",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 908,
+      "energyKcal": 217,
+      "allergens": [
+        "Gluten"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-13",
@@ -2018,7 +2071,16 @@
     "description": "Cartofi prăjiți rondele, sos de usturoi și pâinea casei.",
     "weight": 450,
     "category": "Specialități la cuptor",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1033,
+      "energyKcal": 247,
+      "allergens": [
+        "Gluten",
+        "Lapte"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-14",
@@ -2028,7 +2090,16 @@
     "description": "Iahnie de fasole, salată de varză acră și pâinea casei.",
     "weight": 1100,
     "category": "Preparate tradiționale",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 753,
+      "energyKcal": 180,
+      "allergens": [
+        "Gluten",
+        "Țelină"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-15",
@@ -2038,7 +2109,15 @@
     "description": "Smântână și ardei iute.",
     "weight": 400,
     "category": "Preparate tradiționale",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 695,
+      "energyKcal": 166,
+      "allergens": [
+        "Lapte"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-16",
@@ -2049,7 +2128,19 @@
     "weight": 3300,
     "category": "Platouri",
     "active": true,
-    "servings": 4
+    "servings": 4,
+    "nutrition": {
+      "energyKj": 849,
+      "energyKcal": 203,
+      "allergens": [
+        "Lapte",
+        "Țelină"
+      ],
+      "traces": [
+        "Muștar"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-17",
@@ -2060,7 +2151,12 @@
     "weight": 1500,
     "category": "Platouri",
     "active": true,
-    "servings": 4
+    "servings": 4,
+    "nutrition": {
+      "energyKj": 958,
+      "energyKcal": 229,
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-18",
@@ -2070,7 +2166,17 @@
     "description": "",
     "weight": 250,
     "category": "Deserturi",
-    "active": true
+    "active": true,
+    "nutrition": {
+      "energyKj": 1234,
+      "energyKcal": 295,
+      "allergens": [
+        "Gluten",
+        "Ouă",
+        "Lapte"
+      ],
+      "estimated": true
+    }
   },
   {
     "id": "restaurant-19",
